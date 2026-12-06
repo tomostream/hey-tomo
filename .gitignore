@@ -1,0 +1,27 @@
+# local work, not part of the project
+/plan.md
+/listing.md
+/mockups/
+/spike/
+/root-backup/
+/root-backup-live/
+/root-edit/
+# generated
+node_modules/
+app/android/
+app/ios/
+app/.expo/
+app/dist/
+worker/.wrangler/
+*.apk
+*.aab
+*.jks
+*.keystore
+.env
+.env.*
+!.env.example
+.dev.vars
+*.log
+.DS_Store
+/root-edit-upload.py
+/app.error.log

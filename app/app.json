@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#100E0C",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "package": "fun.tomoai.heytomo",
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.INTERNET"
+      ],
+      "versionCode": 1
+    },
+    "experiments": {
+      "reactCompiler": true,
+      "typedRoutes": false
+    },
+    "icon": "./assets/images/icon.png",
+    "name": "Hey Tomo",
+    "orientation": "portrait",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "android": {
+            "image": "./assets/images/splash-icon.png",
+            "imageWidth": 240
+          },
+          "backgroundColor": "#100E0C"
+        }
+      ],
+      "expo-status-bar",
+      "expo-font",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Hey Tomo listens while you hold the talk button.",
+          "speechRecognitionPermission": "Hey Tomo turns your question into text.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      "expo-audio",
+      "expo-background-task",
+      [
+        "expo-notifications",
+        {
+          "color": "#E0A82E"
+        }
+      ],
+      "./plugins/with-release-signing"
+    ],
+    "scheme": "heytomo",
+    "slug": "hey-tomo",
+    "userInterfaceStyle": "dark",
+    "web": {
+      "favicon": "./assets/images/favicon.png",
+      "output": "static"
+    },
+    "backgroundColor": "#100E0C",
+    "version": "1.0.0"
+  }
+}
