@@ -12,7 +12,6 @@ export type StockInfo = {
   spreadVsTokenizedPct: number | null
   spotUsd: number | null
   premiumVsSpotPct: number | null
-  usMarketOpen: boolean | null
   alternatives: { mint: string; symbol: string; issuer: string | null; liquidity: number }[]
   eligibility: string | null
 }
@@ -65,13 +64,16 @@ export type Answer = {
   needsPick?: boolean
   text: string
   spoken: string
+  /** Bundled Tomo line played before the spoken sentence, and an optional one after it. */
+  lead?: string | null
+  tail?: string | null
   causes?: { text: string }[]
   card: Card | null
   quote: Quote | null
   movers?: { mint: string; symbol: string; ch1h: number; priceUsd: number }[]
 }
 export type PriceRow = { mint: string; symbol?: string; name?: string; image?: string | null; priceUsd?: number; ch1h?: number; ch24h?: number; liquidity?: number; pool?: string; dex?: string; error?: string }
-export type Alert = { mint: string; symbol: string; ch1h: number; priceUsd: number; pool: string; text: string; voiceKey: string }
+export type Alert = { mint: string; symbol: string; ch1h: number; priceUsd: number; pool: string; text: string }
 
 async function j<T>(path: string, init?: RequestInit, timeoutMs = 20000): Promise<T> {
   const ctl = new AbortController()
@@ -100,6 +102,5 @@ export const api = {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ mint, amount, unit, account }),
     }),
-  alerts: (mints: string[]) => j<{ items: Alert[]; at: number }>(`/v1/alerts?mints=${mints.join(',')}`),
-  voiceUrl: (text: string) => `${API}/v1/voice?text=${encodeURIComponent(text)}`,
+  alerts: (mints: string[], min = 5) => j<{ items: Alert[]; at: number }>(`/v1/alerts?mints=${mints.join(',')}&min=${min}`),
 }

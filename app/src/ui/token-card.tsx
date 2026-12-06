@@ -189,19 +189,10 @@ function StockBlock({ card }: { card: Card }) {
           </T>
         </View>
       ) : null}
-      {st.usMarketOpen === false ? (
-        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start', marginTop: 2 }}>
-          <Ionicons name="moon-outline" size={14} color={C.mustard} style={{ marginTop: 2 }} />
-          <T size={12.5} color={C.ink} style={{ flex: 1, lineHeight: 17 }}>
-            US market is closed. {card.symbol} trades around the clock, so it can drift from {st.symbol} until the open.
-          </T>
-        </View>
-      ) : st.usMarketOpen === true ? (
-        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-          <Ionicons name="sunny-outline" size={14} color={C.up} />
-          <T size={12.5}>US market is open.</T>
-        </View>
-      ) : null}
+      <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+        <Ionicons name="time-outline" size={14} color={C.up} />
+        <T size={12.5}>Trades 24/7 on Solana.</T>
+      </View>
       {st.alternatives.length ? (
         <T size={11.5} color={C.mute}>
           Also on Solana: {st.alternatives.map((a) => `${a.symbol}${a.issuer ? ` (${a.issuer})` : ''}`).join(', ')}

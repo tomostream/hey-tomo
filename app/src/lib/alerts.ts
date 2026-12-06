@@ -4,6 +4,7 @@ import * as TaskManager from 'expo-task-manager'
 
 import { api } from './api'
 import { alertMemory, prefs, watchlist } from './store'
+import { refreshWidget } from '../widget/task-handler'
 
 export const ALERT_TASK = 'hey-tomo-watch-moves'
 
@@ -16,7 +17,7 @@ export async function checkMoves(): Promise<number> {
   if (!prefs.alertsOn()) return 0
   const mints = watchlist.get().map((w) => w.mint)
   if (!mints.length) return 0
-  const { items } = await api.alerts(mints)
+  const { items } = await api.alerts(mints, prefs.alertMove())
   let sent = 0
   for (const a of items) {
     if (Date.now() - alertMemory.last(a.mint) < 60 * 60 * 1000) continue
@@ -33,6 +34,7 @@ export async function checkMoves(): Promise<number> {
 TaskManager.defineTask(ALERT_TASK, async () => {
   try {
     await checkMoves()
+    await refreshWidget()
     return BackgroundTask.BackgroundTaskResult.Success
   } catch {
     return BackgroundTask.BackgroundTaskResult.Failed

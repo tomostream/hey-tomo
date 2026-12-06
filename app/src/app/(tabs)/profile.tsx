@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
 import * as Clipboard from 'expo-clipboard'
+import { useEffect } from 'react'
 import { Image, Linking, Pressable, ScrollView, Switch, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -83,6 +84,9 @@ function Connected({ address }: { address: string }) {
   const wallet = useMobileWallet()
   const domain = useGetPrimarySkrDomain(address as any)
   const genesis = useHasSeekerGenesisToken(address as any)
+  useEffect(() => {
+    if (genesis.data !== undefined) prefs.setGenesis(!!genesis.data)
+  }, [genesis.data])
   const bal = useQuery({ queryKey: ['bal', address], queryFn: () => walletBalances(address), staleTime: 30_000 })
   const siws = useMutation({
     mutationFn: () => executeWalletSignIn({ account: wallet.account!, cluster: MAINNET.id, session: createSignInSession(), signIn: wallet.signIn, statement: 'Sign in to Hey Tomo' }),
@@ -103,6 +107,7 @@ function Connected({ address }: { address: string }) {
       </Pressable>
       <Row k="SOL" v={bal.data ? (Number(bal.data.lamports) / 1e9).toFixed(4) : '…'} />
       <Row k="USDC" v={bal.data ? (Number(bal.data.usdcBase) / 1e6).toFixed(2) : '…'} />
+      <Row k="Alerts from" v={genesis.data ? '3% move (Genesis perk)' : '5% move'} vColor={genesis.data ? C.mustard2 : undefined} />
       <Row k=".skr name" v={domain.isLoading ? '…' : domain.data ? 'Linked' : 'None'} />
       <Row k="Sign in with Solana" v={siws.isSuccess ? 'Signed' : siws.isError ? 'Not signed' : '-'} vColor={siws.isSuccess ? C.up : undefined} />
       <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>

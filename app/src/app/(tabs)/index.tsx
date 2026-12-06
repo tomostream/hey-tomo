@@ -11,7 +11,7 @@ import { usd } from '@/lib/format'
 import { history, useHistory, watchlist } from '@/lib/store'
 import { useStt } from '@/lib/stt'
 import { C, F } from '@/lib/theme'
-import { onSpeaking, playLine, speak, stop as stopVoice } from '@/lib/voice'
+import { onSpeaking, playLine, speakAnswer, stop as stopVoice } from '@/lib/voice'
 import { Button, Change, Credit, T, TokenLogo, s } from '@/ui/kit'
 import { ReviewSheet } from '@/ui/review-sheet'
 import { TokenCard } from '@/ui/token-card'
@@ -37,6 +37,10 @@ export default function Talk() {
 
   const ask = async (text: string, extra?: { pick?: string }) => {
     stopVoice()
+    if (/^\s*(bye|goodbye|good night|thanks|thank you|that's all|that is all)\b/i.test(text)) {
+      playLine('bye')
+      return
+    }
     setQuestion(text)
     setError(null)
     setMode('thinking')
@@ -50,7 +54,7 @@ export default function Talk() {
         history.push({ q: text, mint: a.card.mint, symbol: a.card.symbol, ch24h: a.card.ch24h, at: Date.now() })
         if (a.intent.kind === 'watch') watchlist.add({ mint: a.card.mint, symbol: a.card.symbol, image: a.card.image })
       }
-      speak(a.spoken)
+      speakAnswer(a)
     } catch (e: any) {
       clearTimeout(checking)
       const msg = String(e?.message ?? '')
@@ -120,7 +124,7 @@ export default function Talk() {
               <T din size={21} style={{ lineHeight: 25 }}>
                 {answer.text}
               </T>
-              <Pressable onPress={() => (speaking ? stopVoice() : speak(answer.spoken))} style={{ flexDirection: 'row', gap: 6, alignItems: 'center', marginTop: 8 }}>
+              <Pressable onPress={() => (speaking ? stopVoice() : speakAnswer(answer))} style={{ flexDirection: 'row', gap: 6, alignItems: 'center', marginTop: 8 }}>
                 <Ionicons name={speaking ? 'stop-circle-outline' : 'play-circle-outline'} size={18} color={C.mustard} />
                 <T bold size={12.5} color={C.mustard2}>
                   {speaking ? 'Stop' : 'Replay'}

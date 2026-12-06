@@ -1,7 +1,7 @@
-/** Prerecorded Tomo lines, rendered once with Tomo's voice and bundled in the APK. */
+/** Tomo's own voice: short fixed lines rendered once with Tomo's voice and bundled in the APK.
+ * Numbers, tickers and other live parts are read by the phone's voice right after a line; the card shows the exact figures. */
 export const LINE_AUDIO = {
   greet: require('../../assets/voice/greet.mp3'),
-  listening: require('../../assets/voice/listening.mp3'),
   checking: require('../../assets/voice/checking.mp3'),
   here_why: require('../../assets/voice/here_why.mp3'),
   no_catch: require('../../assets/voice/no_catch.mp3'),
@@ -20,18 +20,23 @@ export const LINE_AUDIO = {
   watch_added: require('../../assets/voice/watch_added.mp3'),
   watch_removed: require('../../assets/voice/watch_removed.mp3'),
   heads_up: require('../../assets/voice/heads_up.mp3'),
-  market_closed: require('../../assets/voice/market_closed.mp3'),
   offline: require('../../assets/voice/offline.mp3'),
   bye: require('../../assets/voice/bye.mp3'),
+  up_today: require('../../assets/voice/up_today.mp3'),
+  down_today: require('../../assets/voice/down_today.mp3'),
+  price_here: require('../../assets/voice/price_here.mp3'),
+  movers_here: require('../../assets/voice/movers_here.mp3'),
+  stock_here: require('../../assets/voice/stock_here.mp3'),
+  check_card: require('../../assets/voice/check_card.mp3'),
+  swap_link: require('../../assets/voice/swap_link.mp3'),
 } as const
 
 export const LINE_TEXT: Record<keyof typeof LINE_AUDIO, string> = {
   greet: "Hey, I'm Tomo. Ask me about any Solana token or tokenized stock.",
-  listening: "I'm listening.",
   checking: "Give me a second, I'm checking the pools.",
   here_why: "Here's what the data says.",
   no_catch: "Sorry, I didn't catch that. Try saying a token name, like BONK or Tesla.",
-  not_found: "I couldn't find a live Solana pool for that one.",
+  not_found: "I couldn't find a live pool on Solana for that one.",
   which_one: "There's more than one on Solana. Which one do you mean?",
   want_buy: "Want me to set up the buy? You'll confirm it in your wallet.",
   review: "Here's the quote. Check it, then sign in your wallet.",
@@ -42,13 +47,20 @@ export const LINE_TEXT: Record<keyof typeof LINE_AUDIO, string> = {
   rejected: "No problem, I cancelled it.",
   no_funds: "Your wallet doesn't have enough SOL for this. I signed the swap, but I didn't send it.",
   connect: "Connect your wallet first, then I can set up the buy.",
-  connected: "Wallet connected.",
-  watch_added: "Added to your watchlist. I'll tell you when it moves.",
+  connected: "Your wallet is connected.",
+  watch_added: "It's on your watchlist now. I'll tell you when it moves.",
   watch_removed: "Removed from your watchlist.",
   heads_up: "Heads up, something on your watchlist is moving.",
-  market_closed: "The US market is closed right now, so the token can drift from the stock until the open.",
   offline: "I can't reach the market data right now. Try again in a minute.",
   bye: "Talk soon.",
+  up_today: "It's up today.",
+  down_today: "It's down today.",
+  price_here: "Here's where it's trading right now.",
+  movers_here: "Here's what's moving this hour.",
+  stock_here: "Here's the tokenized stock. It trades on Solana around the clock.",
+  check_card: "The exact numbers are on the card.",
+  swap_link: "Tap the link to see it on Solscan.",
 }
 
 export type LineKey = keyof typeof LINE_AUDIO
+export const isLineKey = (k: unknown): k is LineKey => typeof k === 'string' && k in LINE_AUDIO

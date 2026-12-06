@@ -1,11 +1,11 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio'
 import * as Speech from 'expo-speech'
 
-import { api } from './api'
-import { LINE_AUDIO, LINE_TEXT, type LineKey } from './lines'
+import { LINE_AUDIO, LINE_TEXT, isLineKey, type LineKey } from './lines'
 import { prefs } from './store'
 
 let player: AudioPlayer | null = null
+let chain = 0
 let speaking = false
 const listeners = new Set<(s: boolean) => void>()
 function setSpeaking(s: boolean) {
@@ -23,6 +23,11 @@ export const isSpeaking = () => speaking
 setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false }).catch(() => undefined)
 
 export function stop() {
+  chain++
+  halt()
+}
+
+function halt() {
   Speech.stop()
   if (player) {
     player.pause()
@@ -33,7 +38,7 @@ export function stop() {
 }
 
 function playSource(src: number | { uri: string }): Promise<void> {
-  stop()
+  halt()
   return new Promise((resolve) => {
     const p = createAudioPlayer(src)
     player = p
@@ -56,7 +61,7 @@ function playSource(src: number | { uri: string }): Promise<void> {
 }
 
 function deviceSpeak(text: string): Promise<void> {
-  stop()
+  halt()
   return new Promise((resolve) => {
     setSpeaking(true)
     const done = () => {
@@ -73,26 +78,20 @@ export function playLine(key: LineKey): Promise<void> {
   return playSource(LINE_AUDIO[key])
 }
 
+/** Speak text in the phone's voice. Used for live numbers and names after a Tomo line. */
+export function speak(text: string): Promise<void> {
+  return deviceSpeak(text)
+}
+
 /**
- * Speak a live answer. Tries Tomo's voice from the voice server first (cached per sentence), and uses the
- * phone's own text to speech when the server is cold or unavailable, so the answer is never held up.
+ * Speak an answer: Tomo's bundled lead line, then the live sentence in the phone's voice, then an optional
+ * Tomo tail line. Each step waits for the previous one; stop() at any point ends the chain.
  */
-export async function speak(text: string, waitMs = 3500): Promise<'tomo' | 'device'> {
-  if (prefs.tomoVoice()) {
-    const url = api.voiceUrl(text)
-    const ctl = new AbortController()
-    const t = setTimeout(() => ctl.abort(), waitMs)
-    try {
-      const r = await fetch(url, { method: 'GET', signal: ctl.signal })
-      clearTimeout(t)
-      if (r.ok) {
-        await playSource({ uri: url })
-        return 'tomo'
-      }
-    } catch {
-      clearTimeout(t)
-    }
-  }
-  await deviceSpeak(text)
-  return 'device'
+export async function speakAnswer(a: { lead?: string | null; spoken?: string | null; tail?: string | null }): Promise<void> {
+  const token = ++chain
+  if (isLineKey(a.lead)) await playLine(a.lead)
+  if (token !== chain) return
+  if (a.spoken) await deviceSpeak(a.spoken)
+  if (token !== chain) return
+  if (isLineKey(a.tail)) await playLine(a.tail)
 }

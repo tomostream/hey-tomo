@@ -9,30 +9,28 @@ import { api } from '@/lib/api'
 import { checkMoves } from '@/lib/alerts'
 import { usd } from '@/lib/format'
 import { prefs, usePref, useWatchlist, watchlist } from '@/lib/store'
+import { refreshWidget } from '@/widget/task-handler'
+import { seedWatchlist } from '@/lib/seed'
 import { C } from '@/lib/theme'
-import { playLine, speak } from '@/lib/voice'
+import { playLine, speakAnswer } from '@/lib/voice'
 import { Change, Credit, T, TokenLogo, s } from '@/ui/kit'
 
 export default function Watchlist() {
   const insets = useSafeAreaInsets()
   const list = useWatchlist()
+  const order = list.slice(0, 3).map((w) => w.mint).join(',')
+  useEffect(() => {
+    refreshWidget().catch(() => undefined)
+  }, [order])
   const alertsOn = usePref(prefs.alertsOn)
   const mints = list.map((w) => w.mint)
 
   useEffect(() => {
-    if (watchlist.seeded()) return
-    api
-      .defaults()
-      .then(async (d) => {
-        const { items } = await api.prices(d.watchlist)
-        items.filter((i) => !i.error && i.symbol).forEach((i) => watchlist.add({ mint: i.mint, symbol: i.symbol!, image: i.image }))
-        watchlist.markSeeded()
-      })
-      .catch(() => undefined)
+    seedWatchlist()
   }, [])
 
   const prices = useQuery({ queryKey: ['prices', mints.join(',')], queryFn: () => api.prices(mints), enabled: mints.length > 0, refetchInterval: 60_000 })
-  const alerts = useQuery({ queryKey: ['alerts', mints.join(',')], queryFn: () => api.alerts(mints), enabled: mints.length > 0, refetchInterval: 120_000 })
+  const alerts = useQuery({ queryKey: ['alerts', mints.join(',')], queryFn: () => api.alerts(mints, prefs.alertMove()), enabled: mints.length > 0, refetchInterval: 120_000 })
   const top = alerts.data?.items?.[0]
 
   return (
@@ -55,7 +53,7 @@ export default function Watchlist() {
             </View>
           </View>
           <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
-            <Pressable onPress={() => speak(top.text)} style={pill}>
+            <Pressable onPress={() => speakAnswer({ lead: 'heads_up', spoken: top.text })} style={pill}>
               <Ionicons name="play" size={13} color={C.mustard} />
               <T bold size={12}>Listen</T>
             </Pressable>

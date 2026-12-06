@@ -16,7 +16,7 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.INTERNET"
       ],
-      "versionCode": 1
+      "versionCode": 2
     },
     "experiments": {
       "reactCompiler": true,
@@ -57,7 +57,31 @@
           "color": "#E0A82E"
         }
       ],
-      "./plugins/with-release-signing"
+      "./plugins/with-release-signing",
+      [
+        "react-native-android-widget",
+        {
+          "fonts": [
+            "./assets/fonts/dinish-cn-900.ttf",
+            "./assets/fonts/heros-400.ttf",
+            "./assets/fonts/heros-700.ttf"
+          ],
+          "widgets": [
+            {
+              "name": "Watch",
+              "label": "Hey Tomo",
+              "description": "Ask Tomo and see your watchlist",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "previewImage": "./assets/widget-preview/watch.png",
+              "updatePeriodMillis": 1800000,
+              "resizeMode": "horizontal|vertical"
+            }
+          ]
+        }
+      ]
     ],
     "scheme": "heytomo",
     "slug": "hey-tomo",
@@ -67,6 +91,6 @@
       "output": "static"
     },
     "backgroundColor": "#100E0C",
-    "version": "1.0.0"
+    "version": "1.1.0"
   }
 }

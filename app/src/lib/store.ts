@@ -70,6 +70,13 @@ export function useHistory() {
 }
 
 export const prefs = {
+  /** Seeker Genesis Token holders get move alerts from 3% instead of 5%. Set when the profile sees the token. */
+  genesis: () => storage.getBoolean('genesis') ?? false,
+  setGenesis: (v: boolean) => {
+    storage.set('genesis', v)
+    emit()
+  },
+  alertMove: () => ((storage.getBoolean('genesis') ?? false) ? 3 : 5),
   alertsOn: () => storage.getBoolean('alerts-on') ?? true,
   setAlertsOn: (v: boolean) => {
     storage.set('alerts-on', v)

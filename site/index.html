@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dinish-cn-900.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/heros-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=1">
+<link rel="stylesheet" href="/css/site.css?v=2">
 <title>Hey Tomo · Voice trading app for Solana Mobile</title>
 <meta name="description" content="Hey Tomo is an Android voice trading app for Solana Mobile. Ask about any Solana token or tokenized stock, hear why it moved, and buy it with your own wallet.">
 <link rel="canonical" href="https://heytomo.tomo-ai.fun/">
@@ -13,7 +13,7 @@
 <meta property="og:title" content="Hey Tomo · Voice trading app for Solana Mobile"><meta property="og:description" content="Ask about any Solana token or tokenized stock, hear why it moved, and buy it with your own wallet.">
 <meta property="og:image" content="https://heytomo.tomo-ai.fun/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hey Tomo, voice trading app for Solana Mobile">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@tomo_stream"><meta name="twitter:title" content="Hey Tomo · Voice trading app for Solana Mobile"><meta name="twitter:description" content="Ask about any Solana token or tokenized stock, hear why it moved, and buy it with your own wallet."><meta name="twitter:image" content="https://heytomo.tomo-ai.fun/img/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Hey Tomo","operatingSystem":"Android","applicationCategory":"FinanceApplication","url":"https://heytomo.tomo-ai.fun/","downloadUrl":"https://heytomo.tomo-ai.fun/download/hey-tomo.apk","softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Hey Tomo","operatingSystem":"Android","applicationCategory":"FinanceApplication","url":"https://heytomo.tomo-ai.fun/","downloadUrl":"https://heytomo.tomo-ai.fun/download/hey-tomo.apk","softwareVersion":"1.1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
 <header class="nav over" id="nav"><div class="nav-in">
@@ -39,7 +39,7 @@
 <div class="phones">
 <figure class="phone reveal"><img src="/img/shot-talk.webp" alt="Hey Tomo talk screen with Tomo and a hold to talk button" width="540" height="1200" loading="lazy"><b>Talk</b><span>Hold the button and ask in your own words.</span></figure>
 <figure class="phone reveal"><img src="/img/shot-answer.webp" alt="Answer card with price, chart, pool liquidity and holders" width="540" height="1200" loading="lazy"><b>Answer</b><span>Tomo says why it moved, with the numbers on a card.</span></figure>
-<figure class="phone reveal"><img src="/img/shot-stock.webp" alt="Tokenized Tesla stock card with market hours note" width="540" height="1200" loading="lazy"><b>Stocks</b><span>xStocks and other tokenized stocks, with market hours.</span></figure>
+<figure class="phone reveal"><img src="/img/shot-stock.webp" alt="Tokenized Tesla stock card with pool liquidity" width="540" height="1200" loading="lazy"><b>Stocks</b><span>xStocks and other tokenized stocks, 24/7.</span></figure>
 <figure class="phone reveal"><img src="/img/shot-review.webp" alt="Review swap sheet with Jupiter quote and pool liquidity" width="540" height="1200" loading="lazy"><b>Buy</b><span>A Jupiter quote you sign in your wallet.</span></figure>
 </div>
 </div></section>
@@ -47,10 +47,10 @@
 <section class="block" id="features"><div class="wrap">
 <h2 class="reveal">Built for <em>Seeker</em>.</h2>
 <div class="feats">
-<article class="feat reveal"><h3>Why it moved</h3><p>Tomo reads live pools, trades and holders for the token you name, then answers out loud in two sentences. A quiet hour is called quiet.</p></article>
-<article class="feat reveal"><h3>Tokenized stocks</h3><p>Ask about Tesla, Nvidia or Apple and get the Solana token for it, with pool liquidity and a note when the US market is closed. If more than one issuer trades it, Tomo asks which one.</p></article>
+<article class="feat reveal"><h3>Why it moved</h3><p>Tomo reads live pools, trades and holders for the token you name, then answers in two sentences. Tomo opens in his own voice and your phone reads the live numbers. A quiet hour is called quiet.</p></article>
+<article class="feat reveal"><h3>Tokenized stocks</h3><p>Ask about Tesla, Nvidia or Apple and get the Solana token for it, with pool liquidity before you trade. They trade on Solana around the clock. If more than one issuer trades it, Tomo asks which one.</p></article>
 <article class="feat reveal"><h3>Buy by voice</h3><p>Say <code>buy 0.1 SOL of BONK</code>. Jupiter quotes it, Mobile Wallet Adapter opens your wallet, and you get the Solscan link once it confirms.</p></article>
-<article class="feat reveal"><h3>Watchlist alerts</h3><p>Tomo checks your list in the background and sends a notification when something moves 5% in an hour.</p></article>
+<article class="feat reveal"><h3>Alerts and widget</h3><p>Tomo checks your list in the background and sends a notification when something moves 5% in an hour. A home-screen widget keeps your top three in view.</p></article>
 </div>
 <div class="partners reveal" aria-label="Built with">
 <a href="https://www.coingecko.com/en/api?utm_source=hey-tomo&amp;utm_medium=referral" target="_blank" rel="noopener"><img src="/img/coingecko-api.svg" alt="Powered by CoinGecko API" width="165" height="30"></a>
@@ -69,17 +69,17 @@
 <div class="ctas"><a class="btn solid" href="/download/hey-tomo.apk" download><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg> Download APK</a><a class="btn" href="https://github.com/tomostream/hey-tomo/releases" target="_blank" rel="noopener">All releases</a></div>
 </div>
 <dl class="meta">
-<dt>Version</dt><dd>1.0.0</dd>
-<dt>Size</dt><dd>97.1 MB</dd>
+<dt>Version</dt><dd>1.1.0</dd>
+<dt>Size</dt><dd>97.7 MB</dd>
 <dt>Android</dt><dd>7.0 or newer</dd>
-<dt>SHA-256</dt><dd class="sha">e7493c2ff5aab95fce6f6d5806542e8e22de460a71fcafa46f063401d8498213</dd>
+<dt>SHA-256</dt><dd class="sha">634f4b2fa4d53d7c871761f32bc1b4b4c5f7ce8cd7a4569f7c2a3d938b4800c0</dd>
 <dt>Data</dt><dd>Powered by CoinGecko API</dd>
 <dt>Swaps</dt><dd>Jupiter, signed in your wallet</dd>
 </dl>
 </div>
 </div></section>
 </main>
-<footer>© 2026 Tomo</footer>
+<footer>© 2026 Tomo · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
 <script src="/js/site.js?v=1" defer></script>
 </body>
 </html>

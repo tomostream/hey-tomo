@@ -9,7 +9,7 @@ import { WATCH, tidyDex } from "./regeck/pools";
 import { fmtPct, fmtUsd, isMint, num, sha256hex } from "./regeck/util";
 import { parseIntent, type Intent } from "./intent";
 import { resolveSubject, SKR_MINT, TOMO_MINT, type Resolved } from "./resolve";
-import { commoditySpot, rwaForCoin, rwaMarket, usMarketOpen, issuerOf, type StockMatch } from "./stocks";
+import { commoditySpot, rwaForCoin, rwaMarket, issuerOf, type StockMatch } from "./stocks";
 import { buildSwap, decimalsOf, quote, quoteSummary } from "./swap";
 
 const app = new Hono<{ Bindings: Env }>();
@@ -30,7 +30,7 @@ app.onError((err, c) => {
 const ATTRIBUTION = { text: "Powered by CoinGecko API", url: "https://www.coingecko.com/en/api?utm_source=hey-tomo&utm_medium=referral" };
 
 app.get("/", (c) => c.json({ name: "Hey Tomo API", attribution: ATTRIBUTION, docs: "https://github.com/tomostream/hey-tomo" }));
-app.get("/v1/health", (c) => c.json({ ok: true, voice: !!c.env.TOMO_VOICE_URL }));
+app.get("/v1/health", (c) => c.json({ ok: true }));
 
 // ---- Token data -------------------------------------------------------------------------
 
@@ -63,7 +63,6 @@ async function stockBlock(env: Env, mint: string, priceUsd: number | null, coinI
   const ref = spot ?? null;
   const tokenizedAvg = m?.price ?? null;
   const alts = (match?.tokens ?? []).filter((t) => t.mint !== mint).map((t) => ({ mint: t.mint, symbol: t.symbol, issuer: t.issuer, liquidity: t.liquidity }));
-  const isEquity = rwa.asset_type === "stock" || rwa.asset_type === "etf";
   return {
     rwaId: rwa.id,
     name: rwa.name,
@@ -74,7 +73,6 @@ async function stockBlock(env: Env, mint: string, priceUsd: number | null, coinI
     spreadVsTokenizedPct: tokenizedAvg && priceUsd ? ((priceUsd - tokenizedAvg) / tokenizedAvg) * 100 : null,
     spotUsd: ref,
     premiumVsSpotPct: ref && priceUsd ? ((priceUsd - ref) / ref) * 100 : null,
-    usMarketOpen: isEquity ? usMarketOpen() : null,
     alternatives: alts,
     eligibility: coinId && /xstock/i.test(coinId) ? "xStocks are not offered to US persons." : null,
   };
@@ -165,7 +163,6 @@ function spokenPrice(card: any): string {
   } else if (card.vol24h) {
     s += ` ${fmtUsd(card.vol24h)} traded in the last day.`;
   }
-  if (card.stock?.usMarketOpen === false) s += " The US market is closed, so it can drift from the stock until the open.";
   return s;
 }
 
@@ -173,12 +170,12 @@ app.post("/v1/ask", async (c) => {
   const body = await c.req.json<{ text?: string; intent?: Intent; pick?: string }>().catch(() => ({} as any));
   const text = String(body.text ?? "").slice(0, 300);
   const intent: Intent = body.intent ?? parseIntent(text);
-  if (intent.kind === "unknown") return c.json({ intent, spoken: "Sorry, I didn't catch that. Try a token or stock name, like BONK or Tesla.", card: null });
+  if (intent.kind === "unknown") return c.json({ intent, text: "Sorry, I didn't catch that. Try a token or stock name, like BONK or Tesla.", spoken: "", lead: "no_catch", tail: null, card: null });
   if (intent.kind === "movers") {
     const prices = await Promise.all(WATCH.slice(0, 8).map((m) => topPool(c.env, m).then((r) => r.top).catch(() => null)));
     const list = prices.filter(Boolean).sort((a: any, b: any) => Math.abs(b.ch1h) - Math.abs(a.ch1h)).slice(0, 3) as any[];
     const spoken = list.length ? `Biggest moves this hour: ${list.map((p) => `${p.symbol} ${say.move(p.ch1h)}`).join(", ")}.` : "Nothing big is moving right now.";
-    return c.json({ intent, text: spoken, spoken: speakable(spoken), movers: list.map((p) => ({ mint: p.mint, symbol: p.symbol, ch1h: p.ch1h, priceUsd: p.priceUsd })), card: null, attribution: ATTRIBUTION });
+    return c.json({ intent, text: spoken, spoken: speakable(spoken), lead: "movers_here", tail: null, movers: list.map((p) => ({ mint: p.mint, symbol: p.symbol, ch1h: p.ch1h, priceUsd: p.priceUsd })), card: null, attribution: ATTRIBUTION });
   }
 
   let r: Resolved;
@@ -194,18 +191,25 @@ app.post("/v1/ask", async (c) => {
   const { pack, ...card } = await fullCard(c.env, r.mint, r.kind === "stock" ? r.stock : undefined);
 
   let spoken = "";
+  // lead and tail are bundled Tomo clips played around the phone-voice sentence (see app/src/lib/lines.ts).
+  let lead: string = card.stock ? "stock_here" : "price_here";
+  let tail: string | null = null;
   let causes: { text: string }[] = [];
   if (intent.kind === "why" && !card.stock) {
     const note = await composeNote(c.env, pack, "ask-" + (await sha256hex(r.mint + Date.now())).slice(0, 10), "ask");
     spoken = note.summary;
+    lead = Math.abs(card.ch24h ?? 0) < 0.05 ? "here_why" : (card.ch24h ?? 0) > 0 ? "up_today" : "down_today";
     causes = note.causes.map((x) => ({ text: x.text }));
   } else {
     spoken = spokenPrice(card);
   }
-  if (intent.kind === "watch") spoken = `Added ${card.symbol} to your watchlist. ${spoken}`;
+  if (intent.kind === "watch") lead = "watch_added";
+  if (intent.kind === "buy") tail = "want_buy";
   if (needsPick) {
     const opts = r.kind === "stock" ? r.stock.tokens.slice(0, 3).map((t) => `${t.symbol}${t.issuer ? ` from ${t.issuer}` : ""}`) : [];
-    spoken = `${card.stock?.name ?? card.symbol} has ${opts.length} live tokens on Solana: ${opts.join(" or ")}. Which one do you want?`;
+    spoken = `${card.stock?.name ?? card.symbol} has ${opts.length} live tokens on Solana: ${opts.join(" or ")}.`;
+    lead = "which_one";
+    tail = null;
   }
   let quoteOut = null;
   if (intent.kind === "buy" && !needsPick && intent.amount > 0) {
@@ -220,7 +224,8 @@ app.post("/v1/ask", async (c) => {
   }
   const display = spoken;
   spoken = speakable(spoken);
-  return c.json({ intent, resolved, needsPick, text: display, spoken, causes, card, quote: quoteOut, voiceKey: await sha256hex(spoken), attribution: ATTRIBUTION });
+  if (!tail && spoken.includes("a fraction of a cent")) tail = "check_card";
+  return c.json({ intent, resolved, needsPick, text: display, spoken, lead, tail, causes, card, quote: quoteOut, attribution: ATTRIBUTION });
 });
 
 // ---- Swap ------------------------------------------------------------------------------
@@ -253,37 +258,13 @@ app.get("/v1/alerts", async (c) => {
         const { top } = await topPool(c.env, m);
         if (Math.abs(top.ch1h) < min || top.vol24h <= 0) return null;
         const text = `${top.symbol} is ${top.ch1h >= 0 ? "up" : "down"} ${Math.abs(top.ch1h).toFixed(1)}% in the last hour, now ${fmtUsd(top.priceUsd)}.`;
-        return { mint: m, symbol: top.symbol, ch1h: top.ch1h, priceUsd: top.priceUsd, pool: top.pool, text, voiceKey: await sha256hex(text) };
+        return { mint: m, symbol: top.symbol, ch1h: top.ch1h, priceUsd: top.priceUsd, pool: top.pool, text };
       } catch {
         return null;
       }
     }),
   );
   return c.json({ items: out.filter(Boolean), at: Date.now(), attribution: ATTRIBUTION });
-});
-
-// ---- Tomo voice ------------------------------------------------------------------------
-
-async function renderVoice(env: Env, text: string): Promise<ArrayBuffer | null> {
-  const key = "v:" + (await sha256hex(text));
-  const hit = await env.KV.get(key, "arrayBuffer");
-  if (hit) return hit;
-  if (!env.TOMO_VOICE_URL) return null;
-  const headers: Record<string, string> = { "content-type": "application/json" };
-  if (env.TOMO_VOICE_KEY) headers["x-tomo-key"] = env.TOMO_VOICE_KEY;
-  const r = await fetch(env.TOMO_VOICE_URL.replace(/\/$/, "") + "/speak", { method: "POST", headers, body: JSON.stringify({ text: text.slice(0, 300) }) });
-  if (!r.ok) return null;
-  const buf = await r.arrayBuffer();
-  await env.KV.put(key, buf, { expirationTtl: 30 * 86400 });
-  return buf;
-}
-
-app.get("/v1/voice", async (c) => {
-  const text = (c.req.query("text") ?? "").slice(0, 300);
-  if (!text) throw new HttpError(400, "no_text");
-  const buf = await renderVoice(c.env, text);
-  if (!buf) return c.json({ error: "voice_unavailable", fallback: "device" }, 503);
-  return c.body(buf, 200, { "content-type": "audio/mpeg", "cache-control": "public, max-age=86400" });
 });
 
 export default app;

@@ -25,3 +25,4 @@ worker/.wrangler/
 .DS_Store
 /root-edit-upload.py
 /app.error.log
+/demo/

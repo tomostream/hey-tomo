@@ -7,7 +7,7 @@ import { api, type Card, type Quote } from '@/lib/api'
 import { amount as fmtAmount, usd } from '@/lib/format'
 import { runSwap, type SwapResult } from '@/lib/swap'
 import { C, F } from '@/lib/theme'
-import { playLine, speak } from '@/lib/voice'
+import { playLine, speak, speakAnswer } from '@/lib/voice'
 import { Button, Credit, Row, T, TokenLogo, s } from './kit'
 
 type Stage = 'review' | 'building' | 'signing' | 'confirming' | 'done' | 'error'
@@ -54,11 +54,14 @@ export function ReviewSheet({ card, initialAmount, initialUnit, onClose }: { car
         return
       }
       playLine('sign_wallet')
-      const r = await runSwap(wallet, { mint: card.mint, amount: amt, unit, onStage: (st) => setStage(st === 'sending' ? 'signing' : st) })
+      const r = await runSwap(wallet, { mint: card.mint, amount: amt, unit, onStage: (st) => {
+          setStage(st === 'sending' ? 'signing' : st)
+          if (st === 'confirming') playLine('sent')
+        } })
       setResult(r)
       setStage('done')
       if (r.kind === 'signed-only') playLine('no_funds')
-      else if (r.confirmed) playLine('confirmed')
+      else if (r.confirmed) speakAnswer({ lead: 'confirmed', tail: 'swap_link' })
       else speak(r.error ?? 'Still waiting for the network.')
     } catch (e: any) {
       const msg = String(e?.message ?? e)
@@ -140,7 +143,6 @@ export function ReviewSheet({ card, initialAmount, initialUnit, onClose }: { car
               <Row k="Price impact" v={quote ? `${quote.priceImpactPct.toFixed(2)}%` : '-'} vColor={quote && quote.priceImpactPct > 1 ? C.down : undefined} />
               <Row k="Max slippage" v={quote ? `${(quote.slippageBps / 100).toFixed(1)}%` : '-'} />
               <Row k="Route" v={quote ? `Jupiter · ${quote.route.slice(0, 2).join(', ') || 'direct'}` : '-'} />
-              {card.stock?.usMarketOpen === false ? <Row k="US market" v="Closed, price can drift" vColor={C.mustard2} /> : null}
             </View>
             {err ? (
               <T size={12.5} color={C.down} style={{ marginTop: 8 }}>

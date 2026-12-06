@@ -4,6 +4,9 @@ import '@/lib/alerts'
 import { useFonts } from 'expo-font'
 import * as Notifications from 'expo-notifications'
 import { router, Stack } from 'expo-router'
+
+import { speakAnswer } from '@/lib/voice'
+import { refreshWidget } from '@/widget/task-handler'
 import * as SplashScreen from 'expo-splash-screen'
 import { useEffect } from 'react'
 
@@ -25,7 +28,10 @@ export default function Layout() {
     const sub = Notifications.addNotificationResponseReceivedListener((r) => {
       const mint = r.notification.request.content.data?.mint
       if (typeof mint === 'string') router.push({ pathname: '/token/[mint]', params: { mint } })
+      const body = r.notification.request.content.body
+      speakAnswer({ lead: 'heads_up', spoken: body })
     })
+    refreshWidget().catch(() => undefined)
     return () => sub.remove()
   }, [])
 
