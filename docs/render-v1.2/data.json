@@ -1,0 +1,1498 @@
+{
+ "trending": [
+  {
+   "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+   "symbol": "CLAUDIA",
+   "name": "Claudia",
+   "image": "https://coin-images.coingecko.com/coins/images/102179377/large/claudia.png?1795766808",
+   "priceUsd": 0.013500649070844263,
+   "ch1h": 3.974,
+   "ch24h": 25.27,
+   "vol24h": 1381431.10890706,
+   "liquidity": 536362.3022,
+   "mcap": 12774467.9105265,
+   "dex": "PumpSwap",
+   "createdAt": 1791337470000,
+   "issuer": null
+  },
+  {
+   "mint": "4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru",
+   "symbol": "SANTAHAT",
+   "name": "Santa Hat",
+   "image": "https://assets.geckoterminal.com/hy8q2ngz552te3pfs1vaqyv6jk12",
+   "priceUsd": 0.00018237673850047222,
+   "ch1h": -1.313,
+   "ch24h": 713.27,
+   "vol24h": 3078149.4156802,
+   "liquidity": 32702.7779,
+   "mcap": 180299.354545214,
+   "dex": "PumpSwap",
+   "createdAt": 1796663790000,
+   "issuer": null
+  },
+  {
+   "mint": "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump",
+   "symbol": "Blip",
+   "name": "Blip",
+   "image": "https://coin-images.coingecko.com/coins/images/102180560/large/Blip.png?1796628674",
+   "priceUsd": 0.00024143509594050846,
+   "ch1h": -3.153,
+   "ch24h": -32.071,
+   "vol24h": 588071.627616185,
+   "liquidity": 45610.7694,
+   "mcap": 228485.675126016,
+   "dex": "PumpSwap",
+   "createdAt": 1796560004000,
+   "issuer": null
+  },
+  {
+   "mint": "6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8",
+   "symbol": "Poppy",
+   "name": "Justice For Poppy",
+   "image": "https://assets.geckoterminal.com/hkm10wz4mnqv77iqnqjk7n7iz0kz",
+   "priceUsd": 0.0001827122321066898,
+   "ch1h": -15.093,
+   "ch24h": 688.885,
+   "vol24h": 2488586.40372523,
+   "liquidity": 31705.6741,
+   "mcap": 175802.297457265,
+   "dex": "PumpSwap",
+   "createdAt": 1796657148000,
+   "issuer": null
+  },
+  {
+   "mint": "CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH",
+   "symbol": "BITCOINER",
+   "name": "Bitcoiner",
+   "image": "https://assets.geckoterminal.com/f4s0oiekg80ls2uhmrkawldxsp1e",
+   "priceUsd": 0.00012609522355359106,
+   "ch1h": -5.853,
+   "ch24h": -48.063,
+   "vol24h": 967657.873978357,
+   "liquidity": 33720.696,
+   "mcap": 125122.177426487,
+   "dex": "PumpSwap",
+   "createdAt": 1796605425000,
+   "issuer": null
+  },
+  {
+   "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+   "symbol": "mihao",
+   "name": "ni hao cat",
+   "image": "https://coin-images.coingecko.com/coins/images/102180225/large/g1i6vgqt2s0oe4tclnb3j8zbg8jz.?1794394690",
+   "priceUsd": 0.003331512677463858,
+   "ch1h": 2.402,
+   "ch24h": 9.415,
+   "vol24h": 674939.578876451,
+   "liquidity": 220405.1337,
+   "mcap": 3134265.34150901,
+   "dex": "PumpSwap",
+   "createdAt": 1792946595000,
+   "issuer": null
+  },
+  {
+   "mint": "wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump",
+   "symbol": "SATINU",
+   "name": "Satoshi Inu",
+   "image": "https://assets.geckoterminal.com/r60oon065rb3ysuwkq1rmjvmh7vq",
+   "priceUsd": 0.0008915893287334759,
+   "ch1h": -32.379,
+   "ch24h": 31.763,
+   "vol24h": 2492793.78016667,
+   "liquidity": 67811.8546,
+   "mcap": 888986.141614564,
+   "dex": "PumpSwap",
+   "createdAt": 1796618864000,
+   "issuer": null
+  },
+  {
+   "mint": "2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump",
+   "symbol": "PsyopAnime",
+   "name": "PsyopAnime",
+   "image": "https://coin-images.coingecko.com/coins/images/102171857/large/2WnkMtpz_400x400.jpg?1770119888",
+   "priceUsd": 0.0006104594980920019,
+   "ch1h": -2.884,
+   "ch24h": 100.174,
+   "vol24h": 753834.637981277,
+   "liquidity": 128327.1504,
+   "mcap": 610402.431589683,
+   "dex": "PumpSwap",
+   "createdAt": 1768007098000,
+   "issuer": null
+  },
+  {
+   "mint": "FZqdw6oSDCbHtKYxmhnfbi97SnyVy8jaYpdCoMrrjKa2",
+   "symbol": "Pistacio",
+   "name": "Pistacio",
+   "image": "https://coin-images.coingecko.com/coins/images/102175828/large/62kghzjonbta424619urn6iwgyvn.?1787720858",
+   "priceUsd": 0.00012829774181579107,
+   "ch1h": -1.431,
+   "ch24h": 208.638,
+   "vol24h": 916620.993574325,
+   "liquidity": 40263.1067,
+   "mcap": 125158.041944516,
+   "dex": "PumpSwap",
+   "createdAt": 1787685741000,
+   "issuer": null
+  },
+  {
+   "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+   "symbol": "ZEC",
+   "name": "Zcash",
+   "image": "https://coin-images.coingecko.com/coins/images/70472/large/zcash.png?1762156993",
+   "priceUsd": 762.4236336887735,
+   "ch1h": -0.054,
+   "ch24h": -6.703,
+   "vol24h": 10940100.5982624,
+   "liquidity": 2839001.2596,
+   "mcap": 80235488.9307779,
+   "dex": "Orca",
+   "createdAt": 1778294131000,
+   "issuer": null
+  },
+  {
+   "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+   "symbol": "CATE",
+   "name": "Catecoin",
+   "image": "https://assets.geckoterminal.com/a0g5k3pvfiamtkx7olvnchrdsa4e",
+   "priceUsd": 0.01872454308854313,
+   "ch1h": 0.359,
+   "ch24h": 1.494,
+   "vol24h": 358907.789363428,
+   "liquidity": 1238969.4008,
+   "mcap": 18057508.8537217,
+   "dex": "PumpSwap",
+   "createdAt": 1785083563000,
+   "issuer": null
+  },
+  {
+   "mint": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+   "symbol": "QI",
+   "name": "Quantum Inu",
+   "image": "https://coin-images.coingecko.com/coins/images/102179372/large/04a7hhafp6m3mhze5s59jiq5w9i2.?1791614028",
+   "priceUsd": 0.0005883233275749296,
+   "ch1h": -3.87,
+   "ch24h": -31.87,
+   "vol24h": 159576.695057161,
+   "liquidity": 84686.5876,
+   "mcap": 560439.399447729,
+   "dex": "PumpSwap",
+   "createdAt": 1791521287000,
+   "issuer": null
+  },
+  {
+   "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+   "symbol": "AVA",
+   "name": "Ava AI",
+   "image": "https://coin-images.coingecko.com/coins/images/51935/large/7VZQ0qhB_400x400_%282%29.jpg?1732206907",
+   "priceUsd": 0.008309555552486244,
+   "ch1h": -2.761,
+   "ch24h": -2.463,
+   "vol24h": 1275847.52167243,
+   "liquidity": 983052.043,
+   "mcap": 8302822.47057953,
+   "dex": "Raydium",
+   "createdAt": 1731524625000,
+   "issuer": null
+  },
+  {
+   "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+   "symbol": "JOB",
+   "name": "DogWifJob",
+   "image": "https://coin-images.coingecko.com/coins/images/102179816/large/dogwifjob.jpg?1793164905",
+   "priceUsd": 0.003965730772899391,
+   "ch1h": 1.394,
+   "ch24h": -15.008,
+   "vol24h": 1058544.10183755,
+   "liquidity": 220805.4854,
+   "mcap": 3863024.58010807,
+   "dex": "PumpSwap",
+   "createdAt": 1793128408000,
+   "issuer": null
+  },
+  {
+   "mint": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
+   "symbol": "STRK",
+   "name": "STRK",
+   "image": "https://coin-images.coingecko.com/coins/images/26433/large/starknet.png?1696525507",
+   "priceUsd": 0.05562670083031668,
+   "ch1h": -1.007,
+   "ch24h": -2.037,
+   "vol24h": 808712.152418208,
+   "liquidity": 219028.5118,
+   "mcap": 439776172.189047,
+   "dex": "Meteora",
+   "createdAt": 1768497687000,
+   "issuer": null
+  },
+  {
+   "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+   "symbol": "STONK",
+   "name": "STONK",
+   "image": "https://coin-images.coingecko.com/coins/images/102175239/large/tscmgapqpfx5j4hu8gbs3aj85s7a.?1785895603",
+   "priceUsd": 0.05363019276055929,
+   "ch1h": 2.201,
+   "ch24h": 6.78,
+   "vol24h": 1314196.6858798,
+   "liquidity": 523083.1496,
+   "mcap": 40714563.5243999,
+   "dex": "Meteora",
+   "createdAt": 1786531900000,
+   "issuer": null
+  },
+  {
+   "mint": "7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh",
+   "symbol": "PQC",
+   "name": "pqc.market",
+   "image": "https://coin-images.coingecko.com/coins/images/102179350/large/un2nr7zfodojkm1rxzfkbksmdfmc.?1791529834",
+   "priceUsd": 8.200920068617754e-05,
+   "ch1h": -9.729,
+   "ch24h": -45.197,
+   "vol24h": 80756.7538578658,
+   "liquidity": 31682.7383,
+   "mcap": 78452.5675694261,
+   "dex": "PumpSwap",
+   "createdAt": 1791427444000,
+   "issuer": null
+  },
+  {
+   "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "symbol": "TRUMP",
+   "name": "OFFICIAL TRUMP",
+   "image": "https://coin-images.coingecko.com/coins/images/53746/large/trump.png?1737171561",
+   "priceUsd": 0.7571609787475316,
+   "ch1h": 0.277,
+   "ch24h": 1.375,
+   "vol24h": 1530030.27201494,
+   "liquidity": 3317746.8162,
+   "mcap": 230050822.730165,
+   "dex": "Meteora",
+   "createdAt": 1737183238000,
+   "issuer": null
+  }
+ ],
+ "stocks": [
+  {
+   "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+   "symbol": "TSLAx",
+   "name": "Tesla xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/55638/large/Ticker_TSLA__Company_Name_Tesla_Inc.__size_200x200_2x.png?1746863299",
+   "priceUsd": 365.6465191786256,
+   "ch1h": -0.874,
+   "ch24h": -11.02,
+   "vol24h": 5206179.12421322,
+   "liquidity": 1914279.5969,
+   "mcap": 58997576.7123422,
+   "dex": "Raydium",
+   "createdAt": 1770810191000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+   "symbol": "CRCLx",
+   "name": "Circle xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/66918/large/CRCLx.png?1751052233",
+   "priceUsd": 46.08707050909177,
+   "ch1h": 0.264,
+   "ch24h": 0.339,
+   "vol24h": 3085115.75616563,
+   "liquidity": 2403550.6424,
+   "mcap": 98457438.302035,
+   "dex": "Raydium",
+   "createdAt": 1770811433000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "symbol": "NVDAx",
+   "name": "NVIDIA xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/55633/large/Ticker_NVDA__Company_Name_NVIDIA_Corp__size_200x200_2x.png?1746862704",
+   "priceUsd": 134.63781861249853,
+   "ch1h": 0.881,
+   "ch24h": -1.708,
+   "vol24h": 2414354.02596081,
+   "liquidity": 2395712.0583,
+   "mcap": 122775297.079957,
+   "dex": "Raydium",
+   "createdAt": 1777593633000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+   "symbol": "SPYx",
+   "name": "SP500 xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/66695/large/Ticker_SPX__Company_Name_SP500__size_200x200_2x.png?1750266819",
+   "priceUsd": 728.3264364231015,
+   "ch1h": 0.312,
+   "ch24h": -1.086,
+   "vol24h": 2363038.93064352,
+   "liquidity": 207650.5266,
+   "mcap": 82345242.2388574,
+   "dex": "Raydium",
+   "createdAt": 1781527660000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+   "symbol": "TSLA",
+   "name": "Tesla - Backpack Securities",
+   "image": "https://coin-images.coingecko.com/coins/images/102174829/large/TSLA.png?1785008430",
+   "priceUsd": 366.90174856040835,
+   "ch1h": -0.17,
+   "ch24h": -10.581,
+   "vol24h": 813812.844124754,
+   "liquidity": 65817.4139,
+   "mcap": 1179515.492321,
+   "dex": "Meteora",
+   "createdAt": 1793157927000,
+   "issuer": "Backpack"
+  },
+  {
+   "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+   "symbol": "GLDx",
+   "name": "Gold xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/66699/large/Ticker_GLD__Company_Name_Gold__size_200x200_2x.png?1750267259",
+   "priceUsd": 345.5911578826822,
+   "ch1h": 0.023,
+   "ch24h": -0.521,
+   "vol24h": 756430.663024577,
+   "liquidity": 113025.1611,
+   "mcap": 9828901.31040725,
+   "dex": "Orca",
+   "createdAt": 1790204928000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+   "symbol": "QQQx",
+   "name": "Nasdaq xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/66696/large/QQQx.png?1750266952",
+   "priceUsd": 650.0986004443217,
+   "ch1h": 0.284,
+   "ch24h": -0.941,
+   "vol24h": 735719.325171075,
+   "liquidity": 2308143.4002,
+   "mcap": 79428027.7024258,
+   "dex": "Raydium",
+   "createdAt": 1777593824000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2",
+   "symbol": "MCDx",
+   "name": "McDonald's xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/55625/large/Ticker_MCD__Company_Name_McDonalds__size_200x200_2x.png?1746862066",
+   "priceUsd": 289.9020085698552,
+   "ch1h": 0.072,
+   "ch24h": -1.026,
+   "vol24h": 686795.4345339,
+   "liquidity": 65965.454,
+   "mcap": 1897771.84591198,
+   "dex": "Orca",
+   "createdAt": 1790795768000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+   "symbol": "METAx",
+   "name": "Meta xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/55628/large/Ticker_META__Company_Name_Meta_Platforms_Inc.__size_200x200_2x.png?1746862467",
+   "priceUsd": 659.2711526196523,
+   "ch1h": 0.536,
+   "ch24h": 5.503,
+   "vol24h": 610878.935914075,
+   "liquidity": 887323.7112,
+   "mcap": 9299761.31758816,
+   "dex": "Raydium",
+   "createdAt": 1755012718000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+   "symbol": "GOOGLx",
+   "name": "Alphabet xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/55610/large/Ticker_GOOG__Company_Name_Alphabet_Inc.__size_200x200_2x.png?1746858803",
+   "priceUsd": 290.14924790236745,
+   "ch1h": 0.294,
+   "ch24h": 0.897,
+   "vol24h": 565492.20172342,
+   "liquidity": 114309.7664,
+   "mcap": 66224911.7242996,
+   "dex": "Orca",
+   "createdAt": 1791376681000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+   "symbol": "MSTRx",
+   "name": "MicroStrategy xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/55631/large/Ticker_MSTR__Company_Name_MicroStrategy__size_200x200_2x.png?1746862528",
+   "priceUsd": 65.07950165296371,
+   "ch1h": 0.444,
+   "ch24h": -3.759,
+   "vol24h": 431296.337261815,
+   "liquidity": 758233.8151,
+   "mcap": 81092269.3613326,
+   "dex": "Raydium",
+   "createdAt": 1777593606000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz",
+   "symbol": "MSTR",
+   "name": "Strategy - Backpack Securities",
+   "image": "https://coin-images.coingecko.com/coins/images/102174826/large/MSTR.png?1785231700",
+   "priceUsd": 64.59710164816006,
+   "ch1h": 0,
+   "ch24h": -4.878,
+   "vol24h": 390834.414176374,
+   "liquidity": 89121.3917,
+   "mcap": 454950.521786698,
+   "dex": "Raydium",
+   "createdAt": 1787352471000,
+   "issuer": "Backpack"
+  },
+  {
+   "mint": "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump",
+   "symbol": "XMAS",
+   "name": "xmas inu",
+   "image": "https://coin-images.coingecko.com/coins/images/102180528/large/1000102482.jpg?1796281387",
+   "priceUsd": 0.0011278940308109484,
+   "ch1h": -5.12,
+   "ch24h": -4.61,
+   "vol24h": 291624.203805253,
+   "liquidity": 96254.1021,
+   "mcap": 1096457.07194562,
+   "dex": "PumpSwap",
+   "createdAt": 1795036497000,
+   "issuer": null
+  },
+  {
+   "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+   "symbol": "COINx",
+   "name": "Coinbase xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/55602/large/Ticker_COIN__Company_Name_Coinbase__size_200x200_2x.png?1746858187",
+   "priceUsd": 99.10086439617804,
+   "ch1h": 0.922,
+   "ch24h": 5.566,
+   "vol24h": 289774.524467157,
+   "liquidity": 147918.4868,
+   "mcap": 10991681.1760903,
+   "dex": "Orca",
+   "createdAt": 1769073480000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4",
+   "symbol": "PLTRx",
+   "name": "Palantir xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/55654/large/Ticker_PLTR__Company_Name_SP500__size_200x200_2x.png?1746864347",
+   "priceUsd": 178.67510502889863,
+   "ch1h": -0.124,
+   "ch24h": 0.504,
+   "vol24h": 278582.810669285,
+   "liquidity": 23725.1382,
+   "mcap": 2842471.89303468,
+   "dex": "Orca",
+   "createdAt": 1789067060000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc",
+   "symbol": "GMEx",
+   "name": "Gamestop xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/55607/large/Ticker_GME__Company_Name_gamestop__size_200x200_2x.png?1746858467",
+   "priceUsd": 25.601770333910725,
+   "ch1h": -0.394,
+   "ch24h": 1.1,
+   "vol24h": 260674.932747154,
+   "liquidity": 30280.7932,
+   "mcap": 2071737.99282732,
+   "dex": "Orca",
+   "createdAt": 1790439103000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+   "symbol": "SPCXx",
+   "name": "SpaceX xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/102173688/large/SPCXx.png?1780961372",
+   "priceUsd": 130.49977256464172,
+   "ch1h": 0.057,
+   "ch24h": -0.772,
+   "vol24h": 257341.512656925,
+   "liquidity": 239229.759,
+   "mcap": 74899816.2042526,
+   "dex": "Raydium",
+   "createdAt": 1795148120000,
+   "issuer": "xStocks"
+  },
+  {
+   "mint": "HTmQz7My6MehV7bjhJ6jde8nDND1yvsz68d24LP7YgUQ",
+   "symbol": "GP",
+   "name": "RuneScape Gold",
+   "image": "https://assets.geckoterminal.com/impmw9hk7z0qugxrb6xt64joe6t9",
+   "priceUsd": 0.0006726283311562945,
+   "ch1h": 5.689,
+   "ch24h": 19.808,
+   "vol24h": 231171.702936046,
+   "liquidity": 88668.7313,
+   "mcap": 672628.3312,
+   "dex": "Raydium",
+   "createdAt": 1788833436000,
+   "issuer": null
+  },
+  {
+   "mint": "Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x",
+   "symbol": "BRK.Bx",
+   "name": "Berkshire Hathaway xStock",
+   "image": "https://coin-images.coingecko.com/coins/images/55599/large/Ticker_BRK.B__Company_Name_berkshire-hathaway__size_200x200_2x.png?1746857982",
+   "priceUsd": 574.9774059191111,
+   "ch1h": -0.522,
+   "ch24h": -1.717,
+   "vol24h": 187261.619324319,
+   "liquidity": 33662.5551,
+   "mcap": 2278606.4055188,
+   "dex": "Orca",
+   "createdAt": 1796186188000,
+   "issuer": "xStocks"
+  }
+ ],
+ "gainers": [
+  {
+   "mint": "FZqdw6oSDCbHtKYxmhnfbi97SnyVy8jaYpdCoMrrjKa2",
+   "symbol": "PISTACIO",
+   "name": "Pistacio",
+   "image": "https://coin-images.coingecko.com/coins/images/102175828/large/62kghzjonbta424619urn6iwgyvn.?1787720858",
+   "priceUsd": 0.00012908,
+   "ch1h": -7.2705,
+   "ch24h": 206.7396,
+   "vol24h": 570603,
+   "liquidity": null,
+   "mcap": 125915,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump",
+   "symbol": "PSYOPANIME",
+   "name": "PsyopAnime",
+   "image": "https://coin-images.coingecko.com/coins/images/102171857/large/2WnkMtpz_400x400.jpg?1770119888",
+   "priceUsd": 0.00060974,
+   "ch1h": -18.4816,
+   "ch24h": 112.45381,
+   "vol24h": 948637,
+   "liquidity": null,
+   "mcap": 742592,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "STARqri3xhy6Pyv1EpgdjkPDVcs9FncKcaEP6527krs",
+   "symbol": "STAR",
+   "name": "Starpower",
+   "image": "https://coin-images.coingecko.com/coins/images/102173394/large/starpower.png?1779343117",
+   "priceUsd": 0.0315068,
+   "ch1h": 3.4351,
+   "ch24h": 39.1349,
+   "vol24h": 4128161,
+   "liquidity": null,
+   "mcap": 12705087,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+   "symbol": "ANSEM",
+   "name": "The Black Bull",
+   "image": "https://coin-images.coingecko.com/coins/images/102174035/large/IMG_9497.jpeg?1782005339",
+   "priceUsd": 0.02255026,
+   "ch1h": 0.7439,
+   "ch24h": 25.80702,
+   "vol24h": 1836651,
+   "liquidity": null,
+   "mcap": 10080416,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+   "symbol": "CLAUDIA",
+   "name": "Claudia",
+   "image": "https://coin-images.coingecko.com/coins/images/102179377/large/claudia.png?1795766808",
+   "priceUsd": 0.01355967,
+   "ch1h": 5.5094,
+   "ch24h": 25.65118,
+   "vol24h": 3304205,
+   "liquidity": null,
+   "mcap": 12834791,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
+   "symbol": "FIGHT",
+   "name": "FIGHT",
+   "image": "https://coin-images.coingecko.com/coins/images/70650/large/FIGHT_Token_Icon_200x200.png?1762972217",
+   "priceUsd": 0.02317466,
+   "ch1h": 0.0913,
+   "ch24h": 22.34924,
+   "vol24h": 32133853,
+   "liquidity": null,
+   "mcap": 47508028,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+   "symbol": "ACT",
+   "name": "Act I The AI Prophecy",
+   "image": "https://coin-images.coingecko.com/coins/images/50984/large/ai_prophecy.jpg?1729653897",
+   "priceUsd": 0.01196511,
+   "ch1h": 4.5598,
+   "ch24h": 19.51858,
+   "vol24h": 10716603,
+   "liquidity": null,
+   "mcap": 11324373,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "A1t2UviBYwyfYZDJyKY2W6Td8ritgsCriUDuNaAQN49S",
+   "symbol": "BLESS",
+   "name": "Bless",
+   "image": "https://coin-images.coingecko.com/coins/images/69339/large/Layer_1_%284%29.png?1758523043",
+   "priceUsd": 0.01693193,
+   "ch1h": 1.3133,
+   "ch24h": 12.93214,
+   "vol24h": 15837535,
+   "liquidity": null,
+   "mcap": 31148980,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "SLXdx4BUt2v9uJQNzWqSfzTJ9UKLUDsvxHFMEEdrfgq",
+   "symbol": "SLX",
+   "name": "Solstice",
+   "image": "https://coin-images.coingecko.com/coins/images/71128/large/slx.png?1779455873",
+   "priceUsd": 0.02351418,
+   "ch1h": 1.1839,
+   "ch24h": 10.57793,
+   "vol24h": 2678829,
+   "liquidity": null,
+   "mcap": 12711697,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
+   "symbol": "JELLYJELLY",
+   "name": "Jelly-My-Jelly",
+   "image": "https://coin-images.coingecko.com/coins/images/54087/large/jellyjelly-logo.webp?1738218050",
+   "priceUsd": 0.04219625,
+   "ch1h": 2.1798,
+   "ch24h": 9.85172,
+   "vol24h": 3354469,
+   "liquidity": null,
+   "mcap": 42110803,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+   "symbol": "MIHAO",
+   "name": "ni hao cat",
+   "image": "https://coin-images.coingecko.com/coins/images/102180225/large/g1i6vgqt2s0oe4tclnb3j8zbg8jz.?1794394690",
+   "priceUsd": 0.00334323,
+   "ch1h": 2.3575,
+   "ch24h": 8.59259,
+   "vol24h": 1231644,
+   "liquidity": null,
+   "mcap": 3144069,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+   "symbol": "DCTY",
+   "name": "DacityCoin",
+   "image": "https://coin-images.coingecko.com/coins/images/102180382/large/dacity.jpg?1795304644",
+   "priceUsd": 0.00069354,
+   "ch1h": 8.1163,
+   "ch24h": 7.59427,
+   "vol24h": 1004388,
+   "liquidity": null,
+   "mcap": 654709,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+   "symbol": "DRIFT",
+   "name": "Drift Protocol",
+   "image": "https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607",
+   "priceUsd": 0.00798337,
+   "ch1h": 3.492,
+   "ch24h": 7.29792,
+   "vol24h": 2546548,
+   "liquidity": null,
+   "mcap": 5859867,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+   "symbol": "STONK",
+   "name": "STONK",
+   "image": "https://coin-images.coingecko.com/coins/images/102175239/large/tscmgapqpfx5j4hu8gbs3aj85s7a.?1785895603",
+   "priceUsd": 0.053646,
+   "ch1h": 2.2006,
+   "ch24h": 7.14574,
+   "vol24h": 5061355,
+   "liquidity": null,
+   "mcap": 40725572,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+   "symbol": "ARC",
+   "name": "AI Rig Complex",
+   "image": "https://coin-images.coingecko.com/coins/images/52701/large/u312bPNA_400x400.jpg?1734044765",
+   "priceUsd": 0.03177478,
+   "ch1h": 0.2188,
+   "ch24h": 6.87075,
+   "vol24h": 3393804,
+   "liquidity": null,
+   "mcap": 31768641,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "SonicxvLud67EceaEzCLRnMTBqzYUUYNr93DBkBdDES",
+   "symbol": "SONIC",
+   "name": "Sonic SVM",
+   "image": "https://coin-images.coingecko.com/coins/images/53061/large/Token.png?1735169618",
+   "priceUsd": 0.01534591,
+   "ch1h": 1.1374,
+   "ch24h": 5.92528,
+   "vol24h": 946205,
+   "liquidity": null,
+   "mcap": 5495860,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP",
+   "symbol": "GRIFFAIN",
+   "name": "GRIFFAIN",
+   "image": "https://coin-images.coingecko.com/coins/images/52547/large/aAp7HijF4Uf1SkZO3FsVMyrbBc5kux_0vIlI7Amxiu7ygza2T_Swtp8bA2KoL_yU0YWw7c52LG9wflD7b5KMZ6GNJgDtgQfmMKy75SBQ5ldIHl6qffC9SNWqKyvqKQJ5sWZgJnXztPPsuJD_IVTTdPlabPlxxuNq7OAxQcjCbRxnge3tim3QyyIrc5vTOzWR93BoZVf0pd7EzwziVlhzov.jpg?1733590142",
+   "priceUsd": 0.00862266,
+   "ch1h": 0.9293,
+   "ch24h": 5.82284,
+   "vol24h": 3258049,
+   "liquidity": null,
+   "mcap": 8618765,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd",
+   "symbol": "META",
+   "name": "Meta Platforms (Backpack Securities)",
+   "image": "https://coin-images.coingecko.com/coins/images/102174778/large/META.png?1784799722",
+   "priceUsd": 657.44,
+   "ch1h": 0.0052,
+   "ch24h": 5.4672,
+   "vol24h": 665068,
+   "liquidity": null,
+   "mcap": 913258,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u",
+   "symbol": "ME",
+   "name": "Magic Eden",
+   "image": "https://coin-images.coingecko.com/coins/images/39850/large/_ME_Profile_Dark_2x.png?1734013082",
+   "priceUsd": 0.02950362,
+   "ch1h": 1.5036,
+   "ch24h": 5.38746,
+   "vol24h": 1554502,
+   "liquidity": null,
+   "mcap": 18801597,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
+   "symbol": "META",
+   "name": "MetaDAO",
+   "image": "https://coin-images.coingecko.com/coins/images/68320/large/META.png?1755335883",
+   "priceUsd": 1.96,
+   "ch1h": 1.3359,
+   "ch24h": 5.31814,
+   "vol24h": 627713,
+   "liquidity": null,
+   "mcap": 44410205,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "PERLEQKUNUp1dgFZ8EvyXHdN9d6ZQqfGxALDvfs6pDs",
+   "symbol": "PRL",
+   "name": "Perle",
+   "image": "https://coin-images.coingecko.com/coins/images/102172470/large/Symbol_-_Mango_%281%29.png?1773500485",
+   "priceUsd": 0.057083,
+   "ch1h": 0.8055,
+   "ch24h": 4.74545,
+   "vol24h": 1888994,
+   "liquidity": null,
+   "mcap": 9977800,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump",
+   "symbol": "CHILLGUY",
+   "name": "Just a chill guy",
+   "image": "https://coin-images.coingecko.com/coins/images/51746/large/Scherm%C2%ADafbeelding_2024-11-15_om_20.57.58.png?1731926037",
+   "priceUsd": 0.00727698,
+   "ch1h": 0.6812,
+   "ch24h": 4.08163,
+   "vol24h": 4103890,
+   "liquidity": null,
+   "mcap": 7279630,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "WETZjtprkDMCcUxPi9PfWnowMRZkiGGHDb9rABuRZ2U",
+   "symbol": "WET",
+   "name": "HumidiFi",
+   "image": "https://coin-images.coingecko.com/coins/images/70397/large/720oatTU_400x400.jpg?1765007223",
+   "priceUsd": 0.0315723,
+   "ch1h": 0.4491,
+   "ch24h": 3.54663,
+   "vol24h": 556424,
+   "liquidity": null,
+   "mcap": 7256747,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+   "symbol": "PNUT",
+   "name": "Peanut the Squirrel",
+   "image": "https://coin-images.coingecko.com/coins/images/51301/large/Peanut_the_Squirrel.png?1734941241",
+   "priceUsd": 0.02471933,
+   "ch1h": 0.6507,
+   "ch24h": 3.08847,
+   "vol24h": 8246390,
+   "liquidity": null,
+   "mcap": 24706523,
+   "dex": null,
+   "createdAt": null
+  },
+  {
+   "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+   "symbol": "SKR",
+   "name": "Seeker",
+   "image": "https://coin-images.coingecko.com/coins/images/70974/large/seeker-logo.jpg?1764922774",
+   "priceUsd": 0.00856257,
+   "ch1h": 1.013,
+   "ch24h": 2.97948,
+   "vol24h": 1558556,
+   "liquidity": null,
+   "mcap": 63988171,
+   "dex": null,
+   "createdAt": null
+  }
+ ],
+ "why": {
+  "text": "$WIF is at $0.1244, +1.4% in the last hour and -1.6% over 24 hours. That is a quiet hour, and nothing in the data stands out as a driver. For context, the wider Solana Meme sector is -2.2% over 24 hours, so part of this is sector flow.",
+  "causes": [
+   {
+    "text": "The wider Solana Meme sector is -2.2% over 24 hours, so part of this is sector flow."
+   },
+   {
+    "text": "One trade of $348.73 made up 35% of the last hour's volume, so a single wallet did much of the work."
+   }
+  ],
+  "card": {
+   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "symbol": "WIF",
+   "name": "dogwifhat",
+   "image": "https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428",
+   "solscan": "https://solscan.io/token/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "links": [
+    {
+     "label": "Website",
+     "url": "https://dogwifcoin.org"
+    },
+    {
+     "label": "X",
+     "url": "https://x.com/dogwifcoin"
+    },
+    {
+     "label": "Telegram",
+     "url": "https://t.me/dogwifcoin"
+    }
+   ],
+   "priceUsd": 0.1243691305,
+   "mcap": 124235606.784798,
+   "fdv": 124224393.474103,
+   "liquidity": 3452573.5535,
+   "vol24h": 314268.421858088,
+   "pool": "EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx",
+   "dex": "Raydium",
+   "poolUrl": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx",
+   "poolCreatedAt": 1700511004000,
+   "tokenCreatedAt": 1700511004000,
+   "coinId": "dogwifcoin",
+   "ch1h": 1.36,
+   "ch24h": -1.64,
+   "holders": {
+    "count": 264978,
+    "top10": 45.0197,
+    "top1": 17.6092,
+    "excludedPools": false
+   },
+   "flags": {
+    "mintAuthority": false,
+    "freezeAuthority": false,
+    "gtScore": 84.00000000000001,
+    "honeypot": "unknown"
+   },
+   "candles": [
+    [
+     1796687100000,
+     0.12451910591229434
+    ],
+    [
+     1796687400000,
+     0.12385945872268561
+    ],
+    [
+     1796687700000,
+     0.12472567308803413
+    ],
+    [
+     1796688000000,
+     0.12363122492388073
+    ],
+    [
+     1796688300000,
+     0.12443801208573398
+    ],
+    [
+     1796690100000,
+     0.12450837041506108
+    ],
+    [
+     1796690700000,
+     0.12384853532379955
+    ],
+    [
+     1796691300000,
+     0.12345034708984061
+    ],
+    [
+     1796691600000,
+     0.12367577852064217
+    ],
+    [
+     1796691900000,
+     0.12358034583482407
+    ],
+    [
+     1796692800000,
+     0.12443379254492241
+    ],
+    [
+     1796694300000,
+     0.12379121301113628
+    ],
+    [
+     1796694900000,
+     0.12342582876938418
+    ],
+    [
+     1796695200000,
+     0.12301110895240078
+    ],
+    [
+     1796695500000,
+     0.12371354355099463
+    ],
+    [
+     1796695800000,
+     0.12347701133255702
+    ],
+    [
+     1796696100000,
+     0.12349657925305053
+    ],
+    [
+     1796696400000,
+     0.12335610316004131
+    ],
+    [
+     1796697000000,
+     0.12355915272068496
+    ],
+    [
+     1796697300000,
+     0.12334761922540564
+    ],
+    [
+     1796698200000,
+     0.1225789720547155
+    ],
+    [
+     1796698500000,
+     0.12243908458902214
+    ],
+    [
+     1796698800000,
+     0.12241415609159813
+    ],
+    [
+     1796699100000,
+     0.12227177294009826
+    ],
+    [
+     1796699700000,
+     0.12256020173019229
+    ],
+    [
+     1796700000000,
+     0.12226817392844351
+    ],
+    [
+     1796700300000,
+     0.12247802014031584
+    ],
+    [
+     1796701200000,
+     0.12258619141887375
+    ],
+    [
+     1796701800000,
+     0.12231370563268891
+    ],
+    [
+     1796702400000,
+     0.12279327744197928
+    ],
+    [
+     1796702700000,
+     0.12175814037310623
+    ],
+    [
+     1796703000000,
+     0.12196341939424159
+    ],
+    [
+     1796703300000,
+     0.12259387207088042
+    ],
+    [
+     1796704500000,
+     0.12314649388734425
+    ],
+    [
+     1796705100000,
+     0.12277838219338112
+    ],
+    [
+     1796705400000,
+     0.12340133447854519
+    ],
+    [
+     1796705700000,
+     0.12343179498771678
+    ],
+    [
+     1796706000000,
+     0.12296919680180782
+    ],
+    [
+     1796706300000,
+     0.12298129363729539
+    ],
+    [
+     1796706600000,
+     0.12376950173428208
+    ],
+    [
+     1796706900000,
+     0.12376402682591453
+    ],
+    [
+     1796707500000,
+     0.12326676326389986
+    ],
+    [
+     1796708400000,
+     0.12304712451288713
+    ],
+    [
+     1796708700000,
+     0.1227292442225755
+    ],
+    [
+     1796709000000,
+     0.12397494896912077
+    ],
+    [
+     1796709300000,
+     0.12386267520573137
+    ],
+    [
+     1796709600000,
+     0.12421434874701329
+    ],
+    [
+     1796709900000,
+     0.12455132415802234
+    ],
+    [
+     1796710200000,
+     0.1245683987748339
+    ],
+    [
+     1796710500000,
+     0.12396956011045518
+    ],
+    [
+     1796710800000,
+     0.12457414922448984
+    ],
+    [
+     1796711100000,
+     0.124716113139796
+    ],
+    [
+     1796711400000,
+     0.12448177531620339
+    ],
+    [
+     1796711700000,
+     0.12412820489489035
+    ],
+    [
+     1796712000000,
+     0.12406349078322439
+    ],
+    [
+     1796712300000,
+     0.12491590766475931
+    ],
+    [
+     1796712900000,
+     0.12403503112906339
+    ],
+    [
+     1796713500000,
+     0.12411409479499746
+    ],
+    [
+     1796713800000,
+     0.12421269480334855
+    ],
+    [
+     1796714100000,
+     0.12398535585682804
+    ],
+    [
+     1796714700000,
+     0.12340326883928884
+    ],
+    [
+     1796715000000,
+     0.1230556049002656
+    ],
+    [
+     1796715300000,
+     0.12278418057678678
+    ],
+    [
+     1796715600000,
+     0.12245093079659496
+    ],
+    [
+     1796715900000,
+     0.12268532824650666
+    ],
+    [
+     1796716200000,
+     0.12240017122754786
+    ],
+    [
+     1796717100000,
+     0.12270048388438136
+    ],
+    [
+     1796717400000,
+     0.12262227368474891
+    ],
+    [
+     1796718600000,
+     0.12294612851519592
+    ],
+    [
+     1796719200000,
+     0.12224482800753084
+    ],
+    [
+     1796719800000,
+     0.12401880035405789
+    ],
+    [
+     1796720100000,
+     0.12436913047823216
+    ]
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "label": "Price",
+     "value": "$0.1244",
+     "source": "Top pool",
+     "endpoint": "/onchain/networks/solana/tokens/{mint}/pools",
+     "url": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx"
+    },
+    {
+     "id": "F2",
+     "label": "1h change",
+     "value": "+1.4%",
+     "source": "Top pool",
+     "endpoint": "/onchain/networks/solana/tokens/{mint}/pools",
+     "url": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx"
+    },
+    {
+     "id": "F3",
+     "label": "24h change",
+     "value": "-1.6%",
+     "source": "Top pool",
+     "endpoint": "/onchain/networks/solana/tokens/{mint}/pools",
+     "url": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx"
+    },
+    {
+     "id": "F4",
+     "label": "Top pool liquidity",
+     "value": "$3.45M",
+     "source": "Top pool",
+     "endpoint": "/onchain/networks/solana/tokens/{mint}/pools",
+     "url": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx"
+    },
+    {
+     "id": "F5",
+     "label": "Market cap",
+     "value": "$124.24M",
+     "source": "Token",
+     "endpoint": "/onchain/networks/solana/tokens/{mint}",
+     "url": "https://www.geckoterminal.com/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+    },
+    {
+     "id": "F6",
+     "label": "24h volume",
+     "value": "$314.3K",
+     "source": "Top pool",
+     "endpoint": "/onchain/networks/solana/tokens/{mint}/pools",
+     "url": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx"
+    },
+    {
+     "id": "F7",
+     "label": "Volume vs prior hours",
+     "value": "0.1x",
+     "source": "Top pool",
+     "endpoint": "/onchain/networks/solana/tokens/{mint}/pools",
+     "url": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx"
+    },
+    {
+     "id": "F8",
+     "label": "Buy share of volume, 1h",
+     "value": "47%",
+     "source": "Recent trades",
+     "endpoint": "/onchain/networks/solana/pools/{pool}/trades",
+     "url": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx"
+    },
+    {
+     "id": "F9",
+     "label": "Largest trade share, 1h",
+     "value": "35%",
+     "source": "Recent trades",
+     "endpoint": "/onchain/networks/solana/pools/{pool}/trades",
+     "url": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx"
+    },
+    {
+     "id": "F10",
+     "label": "Largest trade",
+     "value": "$348.73",
+     "source": "Recent trades",
+     "endpoint": "/onchain/networks/solana/pools/{pool}/trades",
+     "url": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx"
+    },
+    {
+     "id": "F11",
+     "label": "Solana Meme category, 24h",
+     "value": "-2.2%",
+     "source": "CoinGecko categories",
+     "endpoint": "/coins/categories",
+     "url": "https://www.coingecko.com/en/categories/solana-meme-coins"
+    },
+    {
+     "id": "F12",
+     "label": "Top 10 holders",
+     "value": "45.0%",
+     "source": "Top holders",
+     "endpoint": "/onchain/networks/solana/tokens/{mint}/top_holders",
+     "url": "https://www.geckoterminal.com/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+    },
+    {
+     "id": "F13",
+     "label": "Holders",
+     "value": "264,978",
+     "source": "Token info",
+     "endpoint": "/onchain/networks/solana/tokens/{mint}/info",
+     "url": "https://www.geckoterminal.com/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+    },
+    {
+     "id": "F14",
+     "label": "Mint authority",
+     "value": "revoked",
+     "source": "Token info",
+     "endpoint": "/onchain/networks/solana/tokens/{mint}/info",
+     "url": "https://www.geckoterminal.com/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+    },
+    {
+     "id": "F15",
+     "label": "Freeze authority",
+     "value": "revoked",
+     "source": "Token info",
+     "endpoint": "/onchain/networks/solana/tokens/{mint}/info",
+     "url": "https://www.geckoterminal.com/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+    },
+    {
+     "id": "F16",
+     "label": "GT score",
+     "value": "84",
+     "source": "Token info",
+     "endpoint": "/onchain/networks/solana/tokens/{mint}/info",
+     "url": "https://www.geckoterminal.com/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+    }
+   ],
+   "stock": null,
+   "attribution": {
+    "text": "Powered by CoinGecko API",
+    "url": "https://www.coingecko.com/en/api?utm_source=hey-tomo&utm_medium=referral"
+   }
+  }
+ },
+ "holdings": [
+  {
+   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "symbol": "$WIF",
+   "name": "dogwifhat",
+   "image": "https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428",
+   "decimals": 6,
+   "priceUsd": 0.1243691305,
+   "ch1h": 1.36,
+   "ch24h": -1.642,
+   "liquidity": 2426196.1115658153,
+   "dex": "Raydium",
+   "listed": true,
+   "spam": false,
+   "spamReason": null,
+   "ui": 412.5
+  },
+  {
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "symbol": "Bonk",
+   "name": "Bonk",
+   "image": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
+   "decimals": 5,
+   "priceUsd": 1.941713195e-06,
+   "ch1h": 0.592,
+   "ch24h": -2.885,
+   "liquidity": 1298013.4106738095,
+   "dex": "Orca",
+   "listed": true,
+   "spam": false,
+   "spamReason": null,
+   "ui": 18250000
+  },
+  {
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "image": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
+   "decimals": 6,
+   "priceUsd": 0.2013632474,
+   "ch1h": 0.725,
+   "ch24h": -5.551,
+   "liquidity": 3164605.781326717,
+   "dex": "Meteora",
+   "listed": true,
+   "spam": false,
+   "spamReason": null,
+   "ui": 640.0
+  },
+  {
+   "mint": "EMQGeopasoZZUqiPDErvSL1QqvGr5WfZ1hbcvmAf8C3Y",
+   "symbol": "TOMO",
+   "name": "Tomo",
+   "image": "https://assets.geckoterminal.com/4d99mpdz0eaajw60jakmg477m5ve",
+   "decimals": 6,
+   "priceUsd": 1.415321833e-05,
+   "ch1h": -0.065,
+   "ch24h": 146.174,
+   "liquidity": 4539.29253772239,
+   "dex": "PumpSwap",
+   "listed": false,
+   "spam": false,
+   "spamReason": null,
+   "ui": 2500000
+  },
+  {
+   "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+   "symbol": null,
+   "name": null,
+   "image": null,
+   "decimals": null,
+   "priceUsd": null,
+   "ch1h": null,
+   "ch24h": null,
+   "liquidity": null,
+   "dex": null,
+   "listed": false,
+   "spam": true,
+   "spamReason": "CoinGecko has no market for this token.",
+   "ui": 1000
+  }
+ ],
+ "solUsd": 59.3606374214,
+ "solUi": 0.8421,
+ "sell": {
+  "outDecimals": 9,
+  "inputMint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+  "outputMint": "So11111111111111111111111111111111111111112",
+  "inAmount": "206250000",
+  "outAmount": "426387745",
+  "otherAmountThreshold": "422123868",
+  "slippageBps": 100,
+  "priceImpactPct": 0.15156769239285015,
+  "route": [
+   "Whirlpool"
+  ],
+  "swapUsdValue": 25.552988522498865,
+  "inDecimals": 6,
+  "uiSell": 206.25
+ },
+ "wifHeld": 412.5,
+ "emptyAccounts": 3,
+ "rentEach": 0.00203928
+}

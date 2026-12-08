@@ -7,10 +7,13 @@ import { composeNote } from "./regeck/writer";
 import { tokenCard } from "./regeck/token";
 import { WATCH, tidyDex } from "./regeck/pools";
 import { fmtPct, fmtUsd, isMint, num, sha256hex } from "./regeck/util";
-import { parseIntent, type Intent } from "./intent";
+import { CONTEXT_WORDS, parseIntent, type Intent } from "./intent";
+import { discover, TABS } from "./discover";
+import { holdings } from "./holdings";
 import { resolveSubject, SKR_MINT, TOMO_MINT, type Resolved } from "./resolve";
 import { commoditySpot, rwaForCoin, rwaMarket, issuerOf, type StockMatch } from "./stocks";
-import { buildSwap, decimalsOf, quote, quoteSummary } from "./swap";
+import { buildSell, buildSwap, decimalsOf, quote, quoteSell, quoteSummary } from "./swap";
+import { volumeMultiple } from "./regeck/pools";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -104,7 +107,7 @@ app.get("/v1/token/:mint", async (c) => {
 });
 
 app.get("/v1/resolve", async (c) => {
-  const r = await resolveSubject(c.env, c.req.query("q") ?? "");
+  const r = await resolveSubject(c.env, c.req.query("q") ?? "", (c.req.query("known") ?? "").split(",").filter(isMint).slice(0, 60));
   return c.json(resolvedOut(r));
 });
 
@@ -114,6 +117,7 @@ function resolvedOut(r: Resolved) {
     mint: r.mint,
     candidates: r.kind === "stock" ? r.stock.tokens.map((t) => ({ mint: t.mint, symbol: t.symbol, name: t.name, issuer: t.issuer, liquidity: t.liquidity, vol24h: t.vol24h, dex: t.dex })) : [],
     rwa: r.kind === "stock" ? { id: r.stock.rwa.id, name: r.stock.rwa.name, symbol: r.stock.rwa.symbol.toUpperCase() } : null,
+    others: r.kind === "token" ? r.others ?? [] : [],
   };
 }
 
@@ -125,7 +129,7 @@ app.get("/v1/prices", async (c) => {
       try {
         const { top, token } = await topPool(c.env, m);
         const a = token?.data?.attributes ?? {};
-        return { mint: m, symbol: top.symbol, name: top.name, image: a.image_url ?? null, priceUsd: top.priceUsd, ch1h: top.ch1h, ch24h: top.ch24h, liquidity: top.liquidity, pool: top.pool, dex: tidyDex(top.dex) };
+        return { mint: m, symbol: top.symbol, name: top.name, image: a.image_url ?? null, priceUsd: top.priceUsd, ch1h: top.vol1h > 0 ? top.ch1h : null, ch24h: top.vol24h > 0 ? top.ch24h : null, liquidity: top.liquidity, pool: top.pool, dex: tidyDex(top.dex) };
       } catch {
         return { mint: m, error: "unavailable" };
       }
@@ -167,9 +171,11 @@ function spokenPrice(card: any): string {
 }
 
 app.post("/v1/ask", async (c) => {
-  const body = await c.req.json<{ text?: string; intent?: Intent; pick?: string }>().catch(() => ({} as any));
+  const body = await c.req.json<{ text?: string; intent?: Intent; pick?: string; context?: { mint?: string }; known?: string[] }>().catch(() => ({} as any));
   const text = String(body.text ?? "").slice(0, 300);
   const intent: Intent = body.intent ?? parseIntent(text);
+  const ctxMint = body.context?.mint && isMint(body.context.mint) ? body.context.mint : null;
+  const known = Array.isArray(body.known) ? body.known.filter(isMint).slice(0, 60) : [];
   if (intent.kind === "unknown") return c.json({ intent, text: "Sorry, I didn't catch that. Try a token or stock name, like BONK or Tesla.", spoken: "", lead: "no_catch", tail: null, card: null });
   if (intent.kind === "movers") {
     const prices = await Promise.all(WATCH.slice(0, 8).map((m) => topPool(c.env, m).then((r) => r.top).catch(() => null)));
@@ -177,22 +183,35 @@ app.post("/v1/ask", async (c) => {
     const spoken = list.length ? `Biggest moves this hour: ${list.map((p) => `${p.symbol} ${say.move(p.ch1h)}`).join(", ")}.` : "Nothing big is moving right now.";
     return c.json({ intent, text: spoken, spoken: speakable(spoken), lead: "movers_here", tail: null, movers: list.map((p) => ({ mint: p.mint, symbol: p.symbol, ch1h: p.ch1h, priceUsd: p.priceUsd })), card: null, attribution: ATTRIBUTION });
   }
+  // Wallet actions run on the phone, where the wallet is. The answer only tells the app where to go.
+  if (intent.kind === "wallet" || intent.kind === "cleanup" || intent.kind === "orders") {
+    const line = intent.kind === "wallet" ? "Here's your wallet." : intent.kind === "cleanup" ? "Here's what I can clean up. Closing empty token accounts gives you the rent back in SOL." : "Here are your open orders.";
+    return c.json({ intent, text: line, spoken: line, lead: null, tail: null, card: null });
+  }
+
+  // "buy 0.1 SOL", "sell it", "why is this moving": the token is the card that is open on the phone.
+  const subjectOf = (i: Intent) => ("subject" in i ? i.subject : "");
+  let subject = subjectOf(intent);
+  if (CONTEXT_WORDS.test(subject.trim())) {
+    if (!ctxMint) throw new HttpError(400, "no_subject", "Name a token or a stock, for example BONK or Tesla.");
+    subject = ctxMint;
+  }
 
   let r: Resolved;
   if (body.pick && isMint(body.pick)) {
-    r = await resolveSubject(c.env, intent.subject);
+    r = await resolveSubject(c.env, subject, known);
     if (r.kind === "stock" && r.stock.tokens.some((t) => t.mint === body.pick)) r = { ...r, mint: body.pick };
-    else r = { kind: "token", mint: body.pick, query: intent.subject };
-  } else r = await resolveSubject(c.env, intent.subject);
+    else r = { kind: "token", mint: body.pick, query: subject };
+  } else r = await resolveSubject(c.env, subject, known);
 
   const resolved = resolvedOut(r);
-  // Several live Solana tokens for the same stock: ask which one before trading.
-  const needsPick = r.kind === "stock" && r.stock.tokens.length > 1 && !body.pick && intent.kind === "buy";
+  // Several live Solana tokens for the same stock: ask which issuer only when buying.
+  const needsPick = r.kind === "stock" && r.stock.tokens.length > 1 && !body.pick && intent.kind === "buy" && r.mint !== ctxMint;
   const { pack, ...card } = await fullCard(c.env, r.mint, r.kind === "stock" ? r.stock : undefined);
 
   let spoken = "";
   // lead and tail are bundled Tomo clips played around the phone-voice sentence (see app/src/lib/lines.ts).
-  let lead: string = card.stock ? "stock_here" : "price_here";
+  let lead: string | null = card.stock ? "stock_here" : "price_here";
   let tail: string | null = null;
   let causes: { text: string }[] = [];
   if (intent.kind === "why" && !card.stock) {
@@ -200,6 +219,18 @@ app.post("/v1/ask", async (c) => {
     spoken = note.summary;
     lead = Math.abs(card.ch24h ?? 0) < 0.05 ? "here_why" : (card.ch24h ?? 0) > 0 ? "up_today" : "down_today";
     causes = note.causes.map((x) => ({ text: x.text }));
+  } else if (intent.kind === "sell") {
+    const part = intent.pct != null ? (intent.pct >= 100 ? "all of your" : `${intent.pct}% of your`) : intent.amount != null ? `${intent.amount}` : "your";
+    spoken = `Selling ${part} ${card.symbol} for SOL. ${card.symbol} is at ${say.usd(card.priceUsd)} right now.`;
+    lead = "review";
+  } else if (intent.kind === "order") {
+    const px = card.priceUsd;
+    const target = intent.priceUsd ?? (px && intent.pct != null ? (intent.side === "sl" ? px * (1 - intent.pct / 100) : px * (1 + intent.pct / 100)) : null);
+    const what = intent.side === "sl" ? "Stop loss" : "Take profit";
+    spoken = target
+      ? `${what} for ${card.symbol}: sell to SOL if the price ${intent.side === "sl" ? "falls" : "rises"} to ${fmtUsd(target)}. It's at ${say.usd(px)} now. Check it, then sign in your wallet.`
+      : `${what} for ${card.symbol}. Pick the trigger price, then sign in your wallet.`;
+    lead = null;
   } else {
     spoken = spokenPrice(card);
   }
@@ -218,47 +249,88 @@ app.post("/v1/ask", async (c) => {
         quoteOut = quoteSummary(await quote(r.mint, intent.amount, intent.unit), await decimalsOf(c.env, r.mint));
       } catch (e) {
         if (i === 1) quoteOut = { error: e instanceof HttpError ? e.message : "No route right now." };
-        else console.error("quote", String(e));
+        else {
+          console.error("quote", String(e));
+          await new Promise((res) => setTimeout(res, 600));
+        }
       }
     }
   }
   const display = spoken;
   spoken = speakable(spoken);
-  if (!tail && spoken.includes("a fraction of a cent")) tail = "check_card";
+  if (!tail && intent.kind !== "order" && intent.kind !== "sell" && spoken.includes("a fraction of a cent")) tail = "check_card";
   return c.json({ intent, resolved, needsPick, text: display, spoken, lead, tail, causes, card, quote: quoteOut, attribution: ATTRIBUTION });
+});
+
+// ---- Browse ------------------------------------------------------------------------------
+
+/** Home lists: trending, gainers, losers, new listings, tokenized stocks and categories, all on Solana. */
+app.get("/v1/discover", async (c) => {
+  const tab = c.req.query("tab") ?? "trending";
+  return c.json({ tab, tabs: TABS, items: await discover(c.env, tab), at: Date.now(), attribution: ATTRIBUTION });
+});
+
+/** Market data and spam flags for the tokens a wallet holds. Balances stay on the phone. */
+app.get("/v1/holdings", async (c) => {
+  const mints = (c.req.query("mints") ?? "").split(",").filter(isMint);
+  return c.json({ items: await holdings(c.env, mints), attribution: ATTRIBUTION });
 });
 
 // ---- Swap ------------------------------------------------------------------------------
 
 app.get("/v1/quote", async (c) => {
-  const unit = c.req.query("unit") === "usdc" ? "usdc" : "sol";
   const mint = c.req.query("mint") ?? "";
+  if (c.req.query("side") === "sell") {
+    const q = await quoteSell(mint, c.req.query("raw") ?? "", Number(c.req.query("slippageBps") ?? 100));
+    return c.json({ ...quoteSummary(q, 9), inDecimals: await decimalsOf(c.env, mint) });
+  }
+  const unit = c.req.query("unit") === "usdc" ? "usdc" : "sol";
   return c.json(quoteSummary(await quote(mint, c.req.query("amount") ?? "", unit, Number(c.req.query("slippageBps") ?? 50)), await decimalsOf(c.env, mint)));
 });
 
 app.post("/v1/swap", async (c) => {
-  const b = await c.req.json<{ mint: string; amount: string | number; unit?: string; account: string; slippageBps?: number }>();
-  return c.json(await buildSwap(c.env, b.mint, b.amount, b.unit === "usdc" ? "usdc" : "sol", b.account, b.slippageBps ?? 50));
+  const b = await c.req.json<{ mint: string; amount?: string | number; raw?: string; side?: string; unit?: string; account: string; slippageBps?: number }>();
+  if (b.side === "sell") return c.json(await buildSell(c.env, b.mint, String(b.raw ?? ""), b.account, b.slippageBps ?? 100));
+  return c.json(await buildSwap(c.env, b.mint, b.amount ?? "", b.unit === "usdc" ? "usdc" : "sol", b.account, b.slippageBps ?? 50));
 });
 
 // ---- Watchlist and alerts ----------------------------------------------------------------
 
 const ALERT_MOVE = 5; // percent over one hour
 
+/** One factual line on what the last hour of trading looked like in the main pool. */
+function moveReason(p: { buys1h: number; sells1h: number; vol1h: number; vol24h: number; ch1h: number; dex: string | null }): string | null {
+  const parts: string[] = [];
+  const b = p.buys1h, s = p.sells1h;
+  if (b + s >= 10) {
+    if (p.ch1h < 0 && s > b * 1.2) parts.push(`sellers made ${s.toLocaleString("en-US")} trades against ${b.toLocaleString("en-US")} buys`);
+    else if (p.ch1h > 0 && b > s * 1.2) parts.push(`buyers made ${b.toLocaleString("en-US")} trades against ${s.toLocaleString("en-US")} sells`);
+    else parts.push(`${b.toLocaleString("en-US")} buys and ${s.toLocaleString("en-US")} sells`);
+  }
+  const mult = volumeMultiple(p as any);
+  if (mult >= 1.5) parts.push(`volume ran ${mult >= 10 ? Math.round(mult) : mult.toFixed(1)}x a normal hour`);
+  else if (p.vol1h > 0 && p.vol1h < 2000) parts.push(`on thin volume of ${fmtUsd(p.vol1h)}`);
+  if (!parts.length) return null;
+  const first = parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
+  return `${first}${p.dex ? ` on ${tidyDex(p.dex)}` : ""}${parts[1] ? `, and ${parts[1]}` : ""}.`;
+}
+
 /**
- * Move check for the phone's background task. The phone sends its watchlist, gets back every token that moved
- * more than 5% in the last hour, and dedupes per token on the device. No cron and no stored user lists.
+ * Move check for the phone's background task. The phone sends its watchlist and held tokens, gets back every
+ * token that moved more than the threshold in the last hour with a one-line reason, and dedupes on the device.
+ * No cron and no stored user lists.
  */
 app.get("/v1/alerts", async (c) => {
-  const mints = [...new Set((c.req.query("mints") ?? "").split(",").filter(isMint))].slice(0, 30);
+  const mints = [...new Set((c.req.query("mints") ?? "").split(",").filter(isMint))].slice(0, 40);
   const min = Math.max(1, Number(c.req.query("min") ?? ALERT_MOVE));
   const out = await Promise.all(
     mints.map(async (m) => {
       try {
         const { top } = await topPool(c.env, m);
-        if (Math.abs(top.ch1h) < min || top.vol24h <= 0) return null;
-        const text = `${top.symbol} is ${top.ch1h >= 0 ? "up" : "down"} ${Math.abs(top.ch1h).toFixed(1)}% in the last hour, now ${fmtUsd(top.priceUsd)}.`;
-        return { mint: m, symbol: top.symbol, ch1h: top.ch1h, priceUsd: top.priceUsd, pool: top.pool, text };
+        if (top.vol1h <= 0 || Math.abs(top.ch1h) < min || top.vol24h <= 0) return null;
+        const reason = moveReason(top);
+        const text = `${top.symbol} is ${top.ch1h >= 0 ? "up" : "down"} ${Math.abs(top.ch1h).toFixed(1)}% in the last hour, now ${fmtUsd(top.priceUsd)}.${reason ? ` ${reason}` : ""}`;
+        return { mint: m, symbol: top.symbol, ch1h: top.ch1h, priceUsd: top.priceUsd, pool: top.pool, reason, text };
       } catch {
         return null;
       }

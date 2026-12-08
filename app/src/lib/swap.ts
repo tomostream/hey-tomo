@@ -64,3 +64,27 @@ export async function runSwap(wallet: Wallet, opts: { mint: string; amount: stri
   const c = await waitForConfirm(signature)
   return { kind: 'sent', signature, confirmed: c.confirmed, error: c.error, quote: built.quote }
 }
+
+/** Sells a token back to SOL through Jupiter. The wallet signs and sends; nothing is faked if the wallet refuses. */
+export async function runSell(wallet: Wallet, opts: { mint: string; raw: bigint; onStage?: (s: 'building' | 'signing' | 'sending' | 'confirming') => void }) {
+  const account = wallet.account?.address
+  if (!account) throw new Error('Connect a wallet first.')
+  if (opts.raw <= 0n) throw new Error('This wallet holds none of this token.')
+  opts.onStage?.('building')
+  const [built, bal] = await Promise.all([api.sell(opts.mint, opts.raw.toString(), account), walletBalances(account)])
+  const tx = getTransactionDecoder().decode(getBase64Encoder().encode(built.transaction)) as Transaction
+  opts.onStage?.('signing')
+  if (bal.lamports < 1_000_000n) {
+    await wallet.signTransactions(tx)
+    return { kind: 'signed-only' as const, reason: 'Not enough SOL for the network fee', balance: `${(Number(bal.lamports) / 1e9).toFixed(4)} SOL`, quote: built.quote }
+  }
+  const slot = await mainnetRpc.getSlot({ commitment: 'confirmed' }).send()
+  const sigs = await wallet.signAndSendTransaction(tx, slot)
+  const raw = Array.isArray(sigs) ? sigs[0] : sigs
+  const signature = typeof raw === 'string' ? raw : getBase58Decoder().decode(raw as Uint8Array)
+  opts.onStage?.('confirming')
+  const c = await waitForConfirm(signature)
+  return { kind: 'sent' as const, signature, confirmed: c.confirmed, error: c.error, quote: built.quote }
+}
+
+export { waitForConfirm }

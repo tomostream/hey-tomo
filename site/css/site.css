@@ -26,7 +26,7 @@ img{max-width:100%;display:block}
 .nav.solid,.nav.open{background:rgba(16,14,12,.86);backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);border-color:var(--line)}
 .nav-in{height:100%;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:11px;font:700 14px/1 var(--sans);text-transform:uppercase;letter-spacing:.2em;justify-self:start}
-.brand .bar{width:3px;height:16px;background:var(--acc)}
+.brand .mark{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:block}
 .brand .sub{color:var(--acc);margin-left:-4px}
 .links{display:flex;gap:clamp(14px,1.8vw,28px);font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}
 .links a{padding:8px 0;color:var(--tx2);transition:color .15s}
@@ -81,7 +81,7 @@ img{max-width:100%;display:block}
 .block .sub{margin-top:16px;color:var(--tx2);max-width:560px;font-size:17px}
 
 /* phones */
-.phones{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,24px)}
+.phones{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px)}
 .phone{background:var(--card);border:1px solid var(--line);padding:10px 10px 14px}
 .phone img{width:100%;height:auto;aspect-ratio:1080/2400;object-fit:cover;background:var(--bg4)}
 .phone b{display:block;margin-top:12px;font:700 15px/1.2 var(--sans)}

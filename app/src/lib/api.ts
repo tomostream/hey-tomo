@@ -55,12 +55,15 @@ export type Quote = {
 export type Intent =
   | { kind: 'why' | 'price' | 'watch'; subject: string }
   | { kind: 'buy'; subject: string; amount: number; unit: 'sol' | 'usdc' }
-  | { kind: 'movers' }
+  | { kind: 'sell'; subject: string; pct: number | null; amount: number | null }
+  | { kind: 'order'; side: 'sl' | 'tp'; subject: string; pct: number | null; priceUsd: number | null }
+  | { kind: 'orders' | 'cleanup' | 'wallet' | 'movers' }
   | { kind: 'unknown'; text: string }
+export type Lookalike = { mint: string; symbol: string; name: string; vol24h: number; liquidity: number; listed: boolean }
 export type Candidate = { mint: string; symbol: string; name: string; issuer: string | null; liquidity: number; vol24h: number; dex: string }
 export type Answer = {
   intent: Intent
-  resolved?: { kind: 'token' | 'stock'; mint: string; candidates: Candidate[]; rwa: { id: string; name: string; symbol: string } | null }
+  resolved?: { kind: 'token' | 'stock'; mint: string; candidates: Candidate[]; rwa: { id: string; name: string; symbol: string } | null; others?: Lookalike[] }
   needsPick?: boolean
   text: string
   spoken: string
@@ -72,8 +75,40 @@ export type Answer = {
   quote: Quote | null
   movers?: { mint: string; symbol: string; ch1h: number; priceUsd: number }[]
 }
-export type PriceRow = { mint: string; symbol?: string; name?: string; image?: string | null; priceUsd?: number; ch1h?: number; ch24h?: number; liquidity?: number; pool?: string; dex?: string; error?: string }
-export type Alert = { mint: string; symbol: string; ch1h: number; priceUsd: number; pool: string; text: string }
+export type PriceRow = { mint: string; symbol?: string; name?: string; image?: string | null; priceUsd?: number; ch1h?: number | null; ch24h?: number | null; liquidity?: number; pool?: string; dex?: string; error?: string }
+export type Alert = { mint: string; symbol: string; ch1h: number; priceUsd: number; pool: string; reason?: string | null; text: string }
+export type Tab = 'trending' | 'gainers' | 'losers' | 'new' | 'stocks' | 'meme' | 'ai' | 'defi'
+export type Row = {
+  mint: string
+  symbol: string
+  name: string
+  image: string | null
+  priceUsd: number | null
+  ch1h: number | null
+  ch24h: number | null
+  vol24h: number | null
+  liquidity: number | null
+  mcap: number | null
+  dex: string | null
+  createdAt: number | null
+  issuer?: string | null
+}
+export type Holding = {
+  mint: string
+  symbol: string | null
+  name: string | null
+  image: string | null
+  decimals: number | null
+  priceUsd: number | null
+  ch1h: number | null
+  ch24h: number | null
+  liquidity: number | null
+  dex: string | null
+  listed: boolean
+  spam: boolean
+  spamReason: string | null
+}
+export type SellQuote = Quote & { inDecimals: number | null }
 
 async function j<T>(path: string, init?: RequestInit, timeoutMs = 20000): Promise<T> {
   const ctl = new AbortController()
@@ -89,7 +124,7 @@ async function j<T>(path: string, init?: RequestInit, timeoutMs = 20000): Promis
 }
 
 export const api = {
-  ask: (text: string, extra?: { intent?: Intent; pick?: string }) =>
+  ask: (text: string, extra?: { intent?: Intent; pick?: string; context?: { mint: string }; known?: string[] }) =>
     j<Answer>('/v1/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, ...extra }) }, 30000),
   token: (mint: string) => j<Card>(`/v1/token/${mint}`),
   chart: (pool: string, tf: string) => j<{ candles: Candle[] }>(`/v1/chart/${pool}?tf=${tf}`),
@@ -101,6 +136,15 @@ export const api = {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ mint, amount, unit, account }),
+    }),
+  discover: (tab: Tab) => j<{ items: Row[]; at: number }>(`/v1/discover?tab=${tab}`),
+  holdings: (mints: string[]) => j<{ items: Holding[] }>(`/v1/holdings?mints=${mints.join(',')}`),
+  sellQuote: (mint: string, raw: string) => j<SellQuote>(`/v1/quote?side=sell&mint=${mint}&raw=${raw}`),
+  sell: (mint: string, raw: string, account: string) =>
+    j<{ transaction: string; lastValidBlockHeight: number | null; quote: SellQuote }>('/v1/swap', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ mint, raw, side: 'sell', account }),
     }),
   alerts: (mints: string[], min = 5) => j<{ items: Alert[]; at: number }>(`/v1/alerts?mints=${mints.join(',')}&min=${min}`),
 }

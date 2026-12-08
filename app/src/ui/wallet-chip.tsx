@@ -22,7 +22,7 @@ export function WalletChip() {
   const addr = wallet.account?.address
   return (
     <Pressable
-      onPress={() => (addr ? router.push('/profile') : wallet.connect().catch(() => undefined))}
+      onPress={() => (addr ? router.push('/wallet') : wallet.connect().catch(() => undefined))}
       style={{ flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: 'rgba(16,14,12,0.72)', borderWidth: 1, borderColor: C.line, borderRadius: 20, paddingVertical: 5, paddingLeft: 5, paddingRight: 11, maxWidth: 170 }}
     >
       <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: addr ? C.mustard : C.bg3, borderWidth: addr ? 0 : 1, borderColor: C.line }} />
