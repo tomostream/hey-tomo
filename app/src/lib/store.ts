@@ -26,7 +26,7 @@ function setJson(key: string, v: unknown) {
   emit()
 }
 
-export type WatchItem = { mint: string; symbol: string; image?: string | null }
+export type WatchItem = { mint: string; symbol: string; image?: string | null; held?: boolean }
 export type HistoryItem = { q: string; mint?: string; symbol?: string; ch24h?: number; at: number }
 
 let watchCache: WatchItem[] | null = null
@@ -96,4 +96,21 @@ export function usePref(get: () => boolean) {
 export const alertMemory = {
   last: (mint: string) => storage.getNumber(`alert:${mint}`) ?? 0,
   mark: (mint: string) => storage.set(`alert:${mint}`, Date.now()),
+}
+
+/** Held tokens are watched once, automatically. A token the user removes stays removed. */
+export const autoWatch = {
+  seen: (mint: string) => storage.getBoolean(`auto:${mint}`) ?? false,
+  add(items: WatchItem[]) {
+    for (const w of items) {
+      if (autoWatch.seen(w.mint)) continue
+      storage.set(`auto:${w.mint}`, true)
+      watchlist.add({ ...w, held: true })
+    }
+  },
+}
+
+/** Mints the user has already heard about or holds, sent with a question so a shared ticker resolves to them. */
+export function knownMints(): string[] {
+  return [...new Set([...watchlist.get().map((w) => w.mint), ...history.get().map((h) => h.mint).filter((m): m is string => !!m)])].slice(0, 60)
 }

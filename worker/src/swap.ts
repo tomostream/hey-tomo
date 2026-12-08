@@ -63,3 +63,28 @@ export async function buildSwap(env: Env, mint: string, amount: string | number,
   if (!r.ok || !s.swapTransaction) throw new HttpError(502, "swap_failed", s?.error ?? "Jupiter could not build the swap.");
   return { transaction: s.swapTransaction as string, lastValidBlockHeight: s.lastValidBlockHeight ?? null, quote: quoteSummary(q, await decimalsOf(env, mint)) };
 }
+
+/** Sell quote: a token amount in base units back to SOL. */
+export async function quoteSell(mint: string, raw: string, slippageBps = 100) {
+  if (!isMint(mint) || mint === SOL_MINT) throw new HttpError(400, "bad_mint");
+  if (!/^\d{1,30}$/.test(String(raw)) || BigInt(raw) <= 0n) throw new HttpError(400, "bad_amount", "The amount to sell has to be more than zero.");
+  const bps = Math.min(Math.max(Math.round(slippageBps), 10), 1000);
+  const r = await fetch(`${JUP}/quote?inputMint=${mint}&outputMint=${SOL_MINT}&amount=${raw}&slippageBps=${bps}&restrictIntermediateTokens=true`);
+  const q: any = await r.json().catch(() => ({}));
+  if (!r.ok || !q.outAmount) throw new HttpError(502, "no_route", q?.error ?? "Jupiter has no route to sell this token right now.");
+  return q;
+}
+
+/** Unsigned sell transaction (token to SOL) for the wallet to sign through MWA. */
+export async function buildSell(env: Env, mint: string, raw: string, account: string, slippageBps = 100) {
+  if (!isMint(account)) throw new HttpError(400, "bad_account", "That is not a Solana address.");
+  const q = await quoteSell(mint, raw, slippageBps);
+  const r = await fetch(`${JUP}/swap`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ quoteResponse: q, userPublicKey: account, wrapAndUnwrapSol: true, dynamicComputeUnitLimit: true, prioritizationFeeLamports: { priorityLevelWithMaxLamports: { maxLamports: 200000, priorityLevel: "medium" } } }),
+  });
+  const s: any = await r.json().catch(() => ({}));
+  if (!r.ok || !s.swapTransaction) throw new HttpError(502, "swap_failed", s?.error ?? "Jupiter could not build the sell.");
+  return { transaction: s.swapTransaction as string, lastValidBlockHeight: s.lastValidBlockHeight ?? null, quote: { ...quoteSummary(q, 9), inDecimals: await decimalsOf(env, mint) } };
+}

@@ -21,6 +21,9 @@ export function ReviewSheet({ card, initialAmount, initialUnit, onClose }: { car
   const [stage, setStage] = useState<Stage>('review')
   const [result, setResult] = useState<(SwapResult & { quote: Quote }) | null>(null)
   const [err, setErr] = useState<string | null>(null)
+  // Tokenized stocks often trade as several tokens from different issuers. The pick happens here, on buy only.
+  const issuers = card.stock ? [{ mint: card.mint, symbol: card.symbol, issuer: card.stock.issuer, liquidity: card.liquidity }, ...card.stock.alternatives] : []
+  const [target, setTarget] = useState({ mint: card.mint, symbol: card.symbol, liquidity: card.liquidity })
 
   useEffect(() => {
     let live = true
@@ -30,7 +33,7 @@ export function ReviewSheet({ card, initialAmount, initialUnit, onClose }: { car
     if (!(n > 0)) return
     const t = setTimeout(() => {
       api
-        .quote(card.mint, amt, unit)
+        .quote(target.mint, amt, unit)
         .then((q) => live && setQuote(q))
         .catch((e) => live && setQErr(e.message))
     }, 350)
@@ -38,11 +41,11 @@ export function ReviewSheet({ card, initialAmount, initialUnit, onClose }: { car
       live = false
       clearTimeout(t)
     }
-  }, [amt, unit, card.mint])
+  }, [amt, unit, target.mint])
 
   const outHuman = quote && quote.outDecimals != null ? Number(quote.outAmount) / 10 ** quote.outDecimals : null
   const minHuman = quote && quote.outDecimals != null ? Number(quote.otherAmountThreshold) / 10 ** quote.outDecimals : null
-  const lowLiq = card.liquidity < 50_000
+  const lowLiq = target.liquidity < 50_000
 
   const sign = async () => {
     setErr(null)
@@ -54,7 +57,7 @@ export function ReviewSheet({ card, initialAmount, initialUnit, onClose }: { car
         return
       }
       playLine('sign_wallet')
-      const r = await runSwap(wallet, { mint: card.mint, amount: amt, unit, onStage: (st) => {
+      const r = await runSwap(wallet, { mint: target.mint, amount: amt, unit, onStage: (st) => {
           setStage(st === 'sending' ? 'signing' : st)
           if (st === 'confirming') playLine('sent')
         } })
@@ -88,8 +91,20 @@ export function ReviewSheet({ card, initialAmount, initialUnit, onClose }: { car
         ) : (
           <>
             <T din size={24}>
-              Review swap
+              Buy {target.symbol}
             </T>
+            {issuers.length > 1 ? (
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
+                {issuers.map((i) => (
+                  <Pressable key={i.mint} disabled={busy} onPress={() => setTarget({ mint: i.mint, symbol: i.symbol, liquidity: i.liquidity })} style={{ minHeight: 40, paddingHorizontal: 12, borderRadius: 12, justifyContent: 'center', backgroundColor: target.mint === i.mint ? C.bg3 : 'transparent', borderWidth: 1, borderColor: target.mint === i.mint ? C.mustard : C.line }}>
+                    <T bold size={13}>
+                      {i.symbol}
+                      {i.issuer ? ` · ${i.issuer}` : ''}
+                    </T>
+                  </Pressable>
+                ))}
+              </View>
+            ) : null}
             <View style={[s.card, { backgroundColor: C.bg3, marginTop: 14, padding: 14 }]}>
               <T size={11} color={C.mute}>
                 You pay
@@ -123,9 +138,9 @@ export function ReviewSheet({ card, initialAmount, initialUnit, onClose }: { car
                   {minHuman != null ? fmtAmount(minHuman) : quote ? '-' : qErr ? '-' : '…'}
                 </T>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <TokenLogo uri={card.image} symbol={card.symbol} size={20} />
+                  <TokenLogo uri={target.mint === card.mint ? card.image : null} symbol={target.symbol} size={20} />
                   <T bold size={13}>
-                    {card.symbol}
+                    {target.symbol}
                   </T>
                 </View>
               </View>
@@ -139,7 +154,7 @@ export function ReviewSheet({ card, initialAmount, initialUnit, onClose }: { car
               </T>
             ) : null}
             <View style={{ marginTop: 10 }}>
-              <Row k="Pool liquidity" v={usd(card.liquidity)} vColor={lowLiq ? C.down : undefined} />
+              <Row k="Pool liquidity" v={usd(target.liquidity)} vColor={lowLiq ? C.down : undefined} />
               <Row k="Price impact" v={quote ? `${quote.priceImpactPct.toFixed(2)}%` : '-'} vColor={quote && quote.priceImpactPct > 1 ? C.down : undefined} />
               <Row k="Max slippage" v={quote ? `${(quote.slippageBps / 100).toFixed(1)}%` : '-'} />
               <Row k="Route" v={quote ? `Jupiter · ${quote.route.slice(0, 2).join(', ') || 'direct'}` : '-'} />

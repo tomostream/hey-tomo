@@ -26,3 +26,7 @@ worker/.wrangler/
 /root-edit-upload.py
 /app.error.log
 /demo/
+/brand-work/
+/demo-work/
+/share/
+docs/render-v1.2/data.js

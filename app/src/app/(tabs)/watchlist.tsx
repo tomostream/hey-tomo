@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query'
 import { router } from 'expo-router'
 import { useEffect } from 'react'
 import { Alert as RNAlert, Image, Pressable, RefreshControl, ScrollView, Switch, View } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { api } from '@/lib/api'
 import { checkMoves } from '@/lib/alerts'
@@ -13,10 +12,10 @@ import { refreshWidget } from '@/widget/task-handler'
 import { seedWatchlist } from '@/lib/seed'
 import { C } from '@/lib/theme'
 import { playLine, speakAnswer } from '@/lib/voice'
+import { Header } from '@/ui/header'
 import { Change, Credit, T, TokenLogo, s } from '@/ui/kit'
 
 export default function Watchlist() {
-  const insets = useSafeAreaInsets()
   const list = useWatchlist()
   const order = list.slice(0, 3).map((w) => w.mint).join(',')
   useEffect(() => {
@@ -34,7 +33,9 @@ export default function Watchlist() {
   const top = alerts.data?.items?.[0]
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ paddingTop: insets.top + 16, paddingHorizontal: 16, paddingBottom: 40 }} refreshControl={<RefreshControl refreshing={prices.isFetching} onRefresh={() => { prices.refetch(); alerts.refetch() }} tintColor={C.mustard} />}>
+    <View style={{ flex: 1, backgroundColor: C.bg }}>
+    <Header onHome={() => router.navigate('/')} />
+    <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ paddingTop: 16, paddingHorizontal: 16, paddingBottom: 40 }} refreshControl={<RefreshControl refreshing={prices.isFetching} onRefresh={() => { prices.refetch(); alerts.refetch() }} tintColor={C.mustard} />}>
       <T din size={30}>
         Watchlist
       </T>
@@ -68,7 +69,7 @@ export default function Watchlist() {
         <View style={{ flex: 1 }}>
           <T bold size={14}>Move alerts</T>
           <T size={12} color={C.mute}>
-            Tomo pings you when a token here moves 5% in an hour.
+            Tomo pings you when a token here moves 5% in an hour, with the reason.
           </T>
         </View>
         <Switch value={alertsOn} onValueChange={(v) => { prefs.setAlertsOn(v); if (v) checkMoves().catch(() => undefined) }} thumbColor={alertsOn ? C.mustard : C.mute} trackColor={{ true: 'rgba(224,168,46,0.35)', false: C.bg3 }} />
@@ -100,13 +101,13 @@ export default function Watchlist() {
             <TokenLogo uri={p?.image ?? w.image} symbol={w.symbol} size={38} />
             <View style={{ flex: 1 }}>
               <T bold size={15} numberOfLines={1}>{p?.name ?? w.symbol}</T>
-              <T size={11.5} color={C.mute}>{w.symbol}{p?.dex ? ` · ${p.dex}` : ''}</T>
+              <T size={11.5} color={C.mute}>{w.symbol}{w.held ? ' · Held' : ''}{p?.dex ? ` · ${p.dex}` : ''}</T>
             </View>
             <View style={{ alignItems: 'flex-end' }}>
               <T din size={17}>{p?.priceUsd != null ? usd(p.priceUsd) : p?.error ? 'No pool' : '…'}</T>
               <View style={{ flexDirection: 'row', gap: 8 }}>
-                <Change v={p?.ch1h} size={11.5} />
-                <Change v={p?.ch24h} size={11.5} />
+                {p?.ch1h == null ? <T size={11.5} color={C.dim}>1h -</T> : <Change v={p.ch1h} size={11.5} />}
+                {p?.ch24h == null ? <T size={11.5} color={C.dim}>24h -</T> : <Change v={p.ch24h} size={11.5} />}
               </View>
             </View>
           </Pressable>
@@ -114,6 +115,7 @@ export default function Watchlist() {
       })}
       <Credit style={{ marginTop: 18, alignSelf: 'center' }} />
     </ScrollView>
+    </View>
   )
 }
 

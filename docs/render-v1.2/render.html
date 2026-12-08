@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Din;src:url(../../app/assets/fonts/dinish-cn-900.ttf)}
+@font-face{font-family:Heros;src:url(../../app/assets/fonts/heros-400.ttf);font-weight:400}
+@font-face{font-family:Heros;src:url(../../app/assets/fonts/heros-700.ttf);font-weight:700}
+@font-face{font-family:Ion;src:url(../../app/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf)}
+:root{--bg:#100E0C;--bg2:#1A1714;--bg3:#24201C;--line:#2E2924;--ink:#F4EEE3;--mute:#A39A8C;--dim:#6E665B;--mustard:#E0A82E;--mustard2:#F2C25A;--up:#7FC08A;--down:#E07A5F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:411px;height:914px;background:var(--bg);color:var(--ink);font-family:Heros;font-size:14px;overflow:hidden;-webkit-font-smoothing:antialiased}
+.din{font-family:Din;letter-spacing:.2px}.b{font-weight:700}.mute{color:var(--mute)}.dim{color:var(--dim)}.up{color:var(--up)}.down{color:var(--down)}
+.i{font-family:Ion;font-style:normal;line-height:1;display:inline-block}
+.screen{position:relative;width:411px;height:914px;overflow:hidden}
+.status{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:700}
+.header{border-bottom:1px solid var(--line);background:var(--bg);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:32px;height:32px;border-radius:16px;border:1px solid var(--line)}
+.chip{display:flex;align-items:center;gap:7px;background:rgba(16,14,12,.72);border:1px solid var(--line);border-radius:20px;padding:5px 11px 5px 5px;font-weight:700;font-size:12.5px}
+.chip .dot{width:22px;height:22px;border-radius:11px;background:var(--mustard)}
+.body{position:absolute;top:84px;left:0;right:0;bottom:68px;overflow:hidden}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:68px;border-top:1px solid var(--line);background:var(--bg);display:flex;justify-content:space-around;padding-top:9px}
+.tabbar div{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:11px;color:var(--dim);width:110px}.tabbar .on{color:var(--ink)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:16px}
+.hero{height:196px;border-radius:22px;background-size:cover;background-position:center 30%;position:relative;overflow:hidden}
+.hero .g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,14,12,0) 0%,rgba(16,14,12,.15) 45%,rgba(16,14,12,.92) 100%);display:flex;align-items:flex-end;padding:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:0 12px;height:40px;font-size:13px;white-space:nowrap}
+.tabs{display:flex;gap:8px;padding:14px 16px 6px;overflow:hidden}
+.tab{height:40px;padding:0 14px;border-radius:20px;display:flex;align-items:center;font-weight:700;font-size:13.5px;background:var(--bg2);border:1px solid var(--line);white-space:nowrap}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:64px;border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:20px;background:var(--bg3);object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-family:Din;color:var(--mustard);border:1px solid var(--line)}
+.chg{min-width:64px;text-align:center;border-radius:8px;padding:2px 7px;font-weight:700;font-size:12px}
+.chg.u{background:rgba(127,192,138,.16);color:var(--up)}.chg.d{background:rgba(224,122,95,.16);color:var(--down)}.chg.n{background:var(--bg3);color:var(--dim)}
+.fade{position:absolute;left:0;right:0;bottom:68px;height:150px;background:linear-gradient(180deg,rgba(16,14,12,0),var(--bg) 55%);pointer-events:none}
+.dock{position:absolute;left:0;right:0;bottom:80px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.mic{border-radius:50%;background:var(--mustard);display:flex;align-items:center;justify-content:center;color:var(--bg);border:8px solid rgba(224,168,46,.18);background-clip:padding-box}
+.round{width:48px;height:48px;border-radius:24px;border:1px solid var(--line);background:var(--bg2);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:19px}
+.btn{height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;font-weight:700;font-size:15px}
+.btn.p{background:var(--mustard);color:var(--bg)}.btn.g{background:var(--bg2);border:1px solid var(--line);color:var(--ink)}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.kv span:first-child{color:var(--mute)}.kv span:last-child{font-weight:700}
+.stat{width:50%;padding:8px 8px 8px 0}.stat .k{font-size:11px;color:var(--mute)}.stat .v{font-family:Din;font-size:18px;margin-top:2px}
+.credit{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--dim)}.credit img{height:16px}
+.sheetbg{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:20}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg2);border:1px solid var(--line);border-radius:28px 28px 0 0;padding:20px 20px 28px;z-index:21}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
+.seg{flex:1;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:var(--bg3);border:1px solid var(--line)}
+.seg.on{background:var(--mustard);border-color:var(--mustard);color:var(--bg)}
+.inner{background:var(--bg3);border:1px solid var(--line);border-radius:20px;padding:14px}
+</style></head>
+<body><div class="screen" id="s"></div>
+<script src="data.js"></script>
+<script>
+const D=window.D, G=window.GLYPH, I=(n,sz,col)=>`<i class="i" style="font-size:${sz||18}px;${col?'color:'+col:''}">${String.fromCodePoint(G[n])}</i>`;
+const usd=v=>{if(v==null||!isFinite(v))return'-';const a=Math.abs(v);if(a>=1e9)return'$'+(v/1e9).toFixed(2)+'B';if(a>=1e6)return'$'+(v/1e6).toFixed(2)+'M';if(a>=1e4)return'$'+(v/1e3).toFixed(1)+'K';if(a>=1)return'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(a===0)return'$0';const d=Math.min(12,Math.max(4,3-Math.floor(Math.log10(a))));return'$'+v.toFixed(d).replace(/0+$/,'')};
+const pct=v=>v==null?'-':`${v>=0?'+':''}${v.toFixed(Math.abs(v)<1?2:1)}%`;
+const amt=(v,m=4)=>v>=1e6?v.toLocaleString('en-US',{maximumFractionDigits:0}):v>=1?v.toLocaleString('en-US',{maximumFractionDigits:2}):v.toLocaleString('en-US',{maximumSignificantDigits:m});
+const short=(a,n=4)=>a.slice(0,n)+'…'+a.slice(-n);
+const logo=(u,s,sz=40)=>u&&!/\.svg/.test(u)?`<img class="logo" style="width:${sz}px;height:${sz}px" src="${u}">`:`<div class="logo" style="width:${sz}px;height:${sz}px;font-size:${sz*.42}px">${(s||'?').slice(0,1).toUpperCase()}</div>`;
+const AV='../../app/assets/img/tomo-avatar.jpg';
+const status=`<div class="status"><span>12:30</span><span>${I('cellular',13)} ${I('wifi',13)} ${I('battery-full',15)}</span></div>`;
+const header=`<div class="header"><div class="brand"><img src="${AV}"><span class="din" style="font-size:22px">Hey Tomo</span></div><div class="chip"><div class="dot"></div>Hk3T…9mQa</div></div>`;
+const tabbar=on=>`<div class="tabbar">${[['Home','home'],['Watchlist','pulse'],['Wallet','wallet']].map(([l,ic])=>`<div class="${on===l?'on':''}">${I(on===l?ic:ic+'-outline',22)}${l}</div>`).join('')}</div>`;
+const credit=`<div class="credit">Powered by <img src="../../app/assets/img/coingecko-api.png"></div>`;
+const crow=(r,i)=>{const ch=r.ch24h;const sub=r.issuer?`${r.name} · ${r.issuer}`:r.mcap?`${r.name} · MC ${usd(r.mcap)}`:r.name;return`<div class="row"><span class="din dim" style="width:18px;text-align:right;font-size:13px">${i+1}</span>${logo(r.image,r.symbol)}<div style="flex:1;min-width:0"><div class="b" style="font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.symbol}</div><div class="mute" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sub}</div></div><div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="din" style="font-size:17px">${usd(r.priceUsd)}</span><span class="chg ${ch==null?'n':ch>=0?'u':'d'}">${ch==null?'-':(ch>=0?'+':'')+ch.toFixed(Math.abs(ch)<10?2:1)+'%'}</span></div></div>`};
+const TABS=[['trending','Trending'],['gainers','Top gainers'],['losers','Top losers'],['new','New'],['stocks','Stocks'],['meme','Meme'],['ai','AI'],['defi','DeFi']];
+function home(tab){
+  const list=D[tab];const tabs=TABS;
+  const sel=tabs.findIndex(t=>t[0]===tab);const shift=Math.max(0,sel-2)*96;
+  return status+header+`<div class="body"><div style="padding:8px 16px 0"><div class="hero" style="background-image:url(../../app/assets/img/tomo-talk-1080.jpg)"><div class="g"><span class="din" style="font-size:30px;line-height:31px">What moved while you were out?</span></div></div></div>
+  <div style="display:flex;gap:8px;padding:12px 16px 0;overflow:hidden">${["Why did BONK move?","How's Tesla stock?","What's moving?"].map(q=>`<span class="pill">${I('chatbubble-ellipses-outline',14,'var(--mustard)')} ${q}</span>`).join('')}</div>
+  <div class="tabs"><div style="display:flex;gap:8px;transform:translateX(-${shift}px)">${tabs.map(t=>`<div class="tab ${t[0]===tab?'on':''}">${t[1]}</div>`).join('')}</div></div>
+  <div style="padding:0 16px">${list.slice(0,7).map(crow).join('')}</div></div>
+  <div class="fade"></div><div class="dock"><div style="display:flex;align-items:center;gap:28px"><div class="round">${I('keypad-outline',19)}</div><div class="mic" style="width:76px;height:76px">${I('mic',30)}</div><div class="round">${I('volume-medium-outline',19)}</div></div><span class="b mute" style="font-size:12px">Hold to talk</span></div>`+tabbar('Home');
+}
+function spark(c,w,h){const p=c.map(x=>x[1]);const mn=Math.min(...p),mx=Math.max(...p),sp=mx-mn||1,st=w/(p.length-1);const pts=p.map((v,i)=>[i*st,h-4-((v-mn)/sp)*(h-8)]);const d=pts.map((q,i)=>`${i?'L':'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' ');const col=p[p.length-1]>=p[0]?'#7FC08A':'#E07A5F';return`<svg width="${w}" height="${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".25"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w} ${h} L0 ${h} Z" fill="url(#g)"/><path d="${d}" stroke="${col}" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>`}
+function tokenHeader(sym){return status+`<div class="header" style="padding:0 8px"><div style="width:44px;display:flex;justify-content:center">${I('chevron-back',24)}</div><span class="din" style="font-size:20px">${sym}</span><div style="width:44px;display:flex;justify-content:center">${I('star',22,'var(--mustard)')}</div></div>`}
+function tokenCard(c){return`<div class="card"><div style="display:flex;align-items:center;gap:12px">${logo(c.image,c.symbol,44)}<div style="flex:1"><div class="din" style="font-size:22px">${c.name}</div><div class="mute" style="font-size:12px">${c.symbol} · ${c.dex}</div></div></div>
+ <div style="margin-top:12px;display:flex;align-items:center;gap:8px;background:var(--bg3);border-radius:12px;padding:8px 10px"><span class="mute" style="font-size:11.5px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.mint}</span>${I('copy-outline',16,'var(--mute)')}<span class="b" style="font-size:11.5px;color:var(--mustard2)">Solscan</span></div>
+ <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px"><span class="din" style="font-size:40px">${usd(c.priceUsd)}</span><div style="text-align:right;padding-bottom:6px"><div class="b ${c.ch24h>=0?'up':'down'}" style="font-size:15px">${pct(c.ch24h)}</div><div class="dim" style="font-size:10.5px">24H</div></div></div>
+ <div style="margin-top:8px">${spark(c.candles,345,110)}</div>
+ <div style="display:flex;gap:6px;margin-top:8px">${['1H','24H','7D','30D'].map(t=>`<span class="b" style="padding:6px 12px;border-radius:10px;font-size:12px;${t==='24H'?'background:var(--bg3)':'color:var(--dim)'}">${t}</span>`).join('')}</div>
+ <div style="display:flex;flex-wrap:wrap;margin-top:10px"><div class="stat"><div class="k">${c.mcap?'Market cap':'FDV'}</div><div class="v">${usd(c.mcap||c.fdv)}</div></div><div class="stat"><div class="k">Pool liquidity</div><div class="v">${usd(c.liquidity)}</div></div><div class="stat"><div class="k">24h volume</div><div class="v">${usd(c.vol24h)}</div></div><div class="stat"><div class="k">1h change</div><div class="v">${pct(c.ch1h)}</div></div></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:10px">${credit}</div></div>`}
+function tomoSays(t){return`<div class="card" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px"><img src="${AV}" style="width:36px;height:36px;border-radius:18px"><div style="flex:1"><div style="font-size:15px;line-height:21px">${t}</div><div style="display:flex;gap:6px;align-items:center;margin-top:8px">${I('stop-circle-outline',18,'var(--mustard)')}<span class="b" style="font-size:12.5px;color:var(--mustard2)">Stop</span></div></div></div>`}
+function tokenDock(sym){return`<div style="position:absolute;left:16px;right:16px;bottom:20px;display:flex;gap:8px;align-items:center;z-index:4"><div class="mic" style="width:56px;height:56px;border-width:6px">${I('mic',22)}</div><div class="btn g" style="flex:1">Sell</div><div class="btn p" style="flex:1.4">Buy ${sym}</div></div>`}
+function token(){const w=D.why,c=w.card;const held=D.holdings.find(h=>h.mint===c.mint);
+ return tokenHeader(c.symbol)+`<div style="position:absolute;top:84px;left:0;right:0;bottom:0;overflow:hidden;padding:12px 16px">${tomoSays(w.text)}${tokenCard(c)}
+ <div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between"><span class="b">You hold ${amt(held.ui)} ${c.symbol}</span><span class="din" style="font-size:16px">${usd(held.ui*c.priceUsd)}</span></div><div style="display:flex;gap:8px;margin-top:12px"><div class="btn g" style="flex:1">${I('shield-outline',18)} Stop loss</div><div class="btn g" style="flex:1">${I('trending-up-outline',18)} Take profit</div></div></div></div>
+ <div style="position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(16,14,12,0),var(--bg) 50%)"></div>`+tokenDock(c.symbol)}
+function sellSheet(){const c=D.why.card,q=D.sell;const out=q.outAmount/1e9,min=q.otherAmountThreshold/1e9;
+ return token()+`<div class="sheetbg"></div><div class="sheet"><div class="grab"></div><div style="display:flex;align-items:center;gap:10px">${logo(c.image,c.symbol,32)}<span class="din" style="font-size:24px">Sell ${c.symbol}</span></div>
+ <div class="mute" style="font-size:12px;margin-top:6px">You hold ${amt(D.wifHeld)} ${c.symbol} · ${usd(D.wifHeld*c.priceUsd)}</div>
+ <div style="display:flex;gap:8px;margin-top:14px"><div class="seg">25%</div><div class="seg on">50%</div><div class="seg">All</div></div>
+ <div class="inner" style="margin-top:12px"><div class="mute" style="font-size:11px">You sell</div><div class="din" style="font-size:28px">${amt(q.uiSell)} ${c.symbol}</div><div class="mute" style="font-size:11px;margin-top:10px">You get at least</div><div style="display:flex;justify-content:space-between;align-items:center"><span class="din" style="font-size:28px">${amt(min,5)}</span><span class="b" style="display:flex;gap:6px;align-items:center;font-size:13px"><img src="../../app/assets/img/logo-solana.png" style="width:18px;height:18px;border-radius:9px">SOL</span></div><div class="dim" style="font-size:11px">Expected ${amt(out,5)} SOL · ${usd(q.swapUsdValue)}</div></div>
+ <div style="margin-top:8px"><div class="kv"><span>Price impact</span><span>${q.priceImpactPct.toFixed(2)}%</span></div><div class="kv"><span>Max slippage</span><span>${(q.slippageBps/100).toFixed(1)}%</span></div><div class="kv"><span>Route</span><span>Jupiter · ${q.route.slice(0,2).join(', ')}</span></div></div>
+ <div class="btn p" style="margin-top:14px">${I('finger-print',18)} Sign in wallet</div><div class="dim" style="font-size:10.5px;margin-top:12px">Swap by Jupiter. Your wallet signs, Hey Tomo never holds keys.</div><div style="display:flex;justify-content:flex-end;margin-top:6px">${credit}</div></div>`}
+function stopLoss(){const c=D.why.card;const t=c.priceUsd*0.8;const ui=D.wifHeld;
+ return token()+`<div class="sheetbg"></div><div class="sheet"><div class="grab"></div><div style="display:flex;align-items:center;gap:10px">${logo(c.image,c.symbol,32)}<span class="din" style="font-size:24px;flex:1">Stop loss</span><span class="mute" style="font-size:12px">${c.symbol} ${usd(c.priceUsd)}</span></div>
+ <div style="display:flex;background:var(--bg3);border-radius:14px;padding:4px;margin-top:14px"><div class="b down" style="flex:1;height:44px;border-radius:11px;background:var(--bg2);display:flex;align-items:center;justify-content:center">Stop loss</div><div class="b mute" style="flex:1;height:44px;display:flex;align-items:center;justify-content:center">Take profit</div></div>
+ <div class="mute" style="font-size:12px;margin-top:14px">Sell when the price falls by</div>
+ <div style="display:flex;gap:8px;margin-top:8px"><div class="seg">-10%</div><div class="seg on">-20%</div><div class="seg">-30%</div><div class="seg dim" style="flex:1.2;font-size:14px">$ price</div></div>
+ <div class="mute" style="font-size:12px;margin-top:14px">Amount</div><div style="display:flex;gap:8px;margin-top:8px"><div class="seg" style="height:44px;background:transparent;font-size:14px">25%</div><div class="seg" style="height:44px;background:transparent;font-size:14px">50%</div><div class="seg" style="height:44px;border-color:var(--mustard);font-size:14px">All</div></div>
+ <div class="inner" style="margin-top:12px"><div class="mute" style="font-size:11px">Trigger price</div><div class="din down" style="font-size:30px">${usd(t)}</div><div class="mute" style="font-size:12px;margin-top:4px">Sells ${amt(ui)} ${c.symbol} (${usd(ui*c.priceUsd)} now) to SOL</div></div>
+ <div style="margin-top:6px"><div class="kv"><span>Expires</span><span>30 days</span></div><div class="kv"><span>Max slippage</span><span>20%</span></div></div>
+ <div class="btn p" style="margin-top:14px">${I('finger-print',18)} Sign in wallet</div>
+ <div class="dim" style="font-size:10.5px;margin-top:12px;line-height:15px">Jupiter Trigger order. Your wallet signs a one-time Jupiter login and a deposit; the tokens wait in your Jupiter order vault until the order fills, expires or you cancel it.</div></div>`}
+function wallet(sheet){const H=D.holdings;const clean=H.filter(h=>!h.spam).map(h=>({...h,val:h.priceUsd!=null?h.ui*h.priceUsd:null})).sort((a,b)=>(b.val??-1)-(a.val??-1));const spam=H.filter(h=>h.spam);
+ const total=clean.reduce((s,h)=>s+(h.val||0),0)+D.solUi*D.solUsd;const rent=D.emptyAccounts*D.rentEach;
+ let html=status+header+`<div class="body" style="padding:16px"><span class="din" style="font-size:30px">Wallet</span>
+ <div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="din" style="font-size:20px">Hk3T…9mQa</span><span class="b" style="display:flex;gap:5px;align-items:center;background:rgba(224,168,46,.15);border-radius:10px;padding:4px 8px;font-size:11px;color:var(--mustard2)">${I('shield-checkmark',12,'var(--mustard)')} Seeker Genesis</span></div>
+ <div class="din" style="font-size:38px;margin-top:10px">${usd(total)}</div><div class="dim" style="font-size:11.5px">SOL and priced tokens</div><div class="kv" style="margin-top:6px"><span>SOL</span><span>${D.solUi.toFixed(4)}</span></div></div>
+ <div style="margin-top:18px;display:flex;justify-content:space-between"><span class="din" style="font-size:20px">Holdings</span>${I('refresh',18,'var(--mute)')}</div>
+ ${clean.map(h=>`<div class="row">${logo(h.image,h.symbol)}<div style="flex:1"><div class="b" style="font-size:15px">${h.symbol.replace(/^\$/,"")}</div><div class="mute" style="font-size:12px">${amt(h.ui)} · ${short(h.mint)}</div></div><div style="text-align:right"><div class="din" style="font-size:17px">${usd(h.val)}</div><div class="b ${h.ch24h>=0?'up':'down'}" style="font-size:12px">${pct(h.ch24h)}</div></div></div>`).join('')}
+ <div class="card" style="margin-top:14px;display:flex;gap:10px;align-items:center">${I('warning-outline',18,'var(--down)')}<div style="flex:1"><div class="b">${spam.length} likely spam token</div><div class="mute" style="font-size:12px">Airdropped tokens with no real market. Never open links in their names.</div></div>${I('chevron-down',18,'var(--mute)')}</div>
+ <div class="card" style="margin-top:14px"><span class="din" style="font-size:20px">Clean up</span><div class="mute" style="font-size:13px;margin-top:4px;line-height:18px">${D.emptyAccounts} empty token accounts still hold rent. Closing them sends that SOL back to you.</div><div class="kv" style="margin-top:6px"><span>You get back</span><span class="up">${rent.toFixed(6)} SOL</span></div><div class="btn p" style="margin-top:10px">${I('sparkles-outline',18)} Close ${D.emptyAccounts} accounts</div></div>
+ </div>`+tabbar('Wallet');
+ if(sheet)html+=`<div class="sheetbg"></div><div class="sheet"><div class="grab"></div><span class="din" style="font-size:24px">Close empty accounts</span><div class="inner" style="margin-top:10px"><div class="mute" style="font-size:11px">You get back</div><div class="din up" style="font-size:34px">${rent.toFixed(6)} SOL</div><div class="mute" style="font-size:12px">From ${D.emptyAccounts} token accounts with a zero balance, minus a small network fee.</div></div><div class="dim" style="font-size:12px;line-height:17px;margin-top:10px">Only accounts with nothing in them are closed. You can receive the same tokens again later.</div><div class="btn p" style="margin-top:12px">${I('finger-print',18)} Sign in wallet</div></div>`;
+ return html}
+const scr=new URLSearchParams(location.search).get('s');
+document.getElementById('s').innerHTML={home:()=>home('trending'),stocks:()=>home('stocks'),gainers:()=>home('gainers'),token:token,sell:sellSheet,stoploss:stopLoss,wallet:()=>wallet(false),cleanup:()=>wallet(true)}[scr]();
+</script></body></html>
