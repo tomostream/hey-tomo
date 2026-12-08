@@ -16,7 +16,7 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.INTERNET"
       ],
-      "versionCode": 3
+      "versionCode": 4
     },
     "experiments": {
       "reactCompiler": true,
@@ -91,6 +91,6 @@
       "output": "static"
     },
     "backgroundColor": "#100E0C",
-    "version": "1.2.0"
+    "version": "1.2.1"
   }
 }

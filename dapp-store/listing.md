@@ -24,7 +24,9 @@ Hey Tomo is a voice trading app for Solana Mobile. Hold the button and ask about
 
 Market data powered by CoinGecko API. Not financial advice.
 
-## What's new (1.2.0)
+## What's new (1.2.1)
+
+Rebuild for dApp Store submission.
 
 - Home now lists Trending, Top gainers and losers, New, Stocks, Meme, AI and DeFi. Tap a coin to open its card.
 - Sell back to SOL, by tap or voice.
