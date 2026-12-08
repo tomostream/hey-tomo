@@ -14,6 +14,7 @@ import { resolveSubject, SKR_MINT, TOMO_MINT, type Resolved } from "./resolve";
 import { commoditySpot, rwaForCoin, rwaMarket, issuerOf, type StockMatch } from "./stocks";
 import { buildSell, buildSwap, decimalsOf, quote, quoteSell, quoteSummary } from "./swap";
 import { volumeMultiple } from "./regeck/pools";
+import { heldAmount, orderMinimumNote } from "./order-note";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -171,7 +172,7 @@ function spokenPrice(card: any): string {
 }
 
 app.post("/v1/ask", async (c) => {
-  const body = await c.req.json<{ text?: string; intent?: Intent; pick?: string; context?: { mint?: string }; known?: string[] }>().catch(() => ({} as any));
+  const body = await c.req.json<{ text?: string; intent?: Intent; pick?: string; context?: { mint?: string }; known?: string[]; wallet?: string; heldUsd?: number }>().catch(() => ({} as any));
   const text = String(body.text ?? "").slice(0, 300);
   const intent: Intent = body.intent ?? parseIntent(text);
   const ctxMint = body.context?.mint && isMint(body.context.mint) ? body.context.mint : null;
@@ -230,6 +231,14 @@ app.post("/v1/ask", async (c) => {
     spoken = target
       ? `${what} for ${card.symbol}: sell to SOL if the price ${intent.side === "sl" ? "falls" : "rises"} to ${fmtUsd(target)}. It's at ${say.usd(px)} now. Check it, then sign in your wallet.`
       : `${what} for ${card.symbol}. Pick the trigger price, then sign in your wallet.`;
+    let heldUsd: number | null = typeof body.heldUsd === "number" && Number.isFinite(body.heldUsd) && body.heldUsd >= 0 ? body.heldUsd : null;
+    const wallet = typeof body.wallet === "string" && isMint(body.wallet) ? body.wallet : null;
+    if (heldUsd == null && wallet && px) {
+      const ui = await heldAmount(wallet, r.mint);
+      if (ui != null) heldUsd = ui * px;
+    }
+    const note = orderMinimumNote(heldUsd);
+    if (note) spoken = `${spoken} ${note}`;
     lead = null;
   } else {
     spoken = spokenPrice(card);
